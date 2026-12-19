@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="IT-eASy 2026 — DAR PBD Davao City PILE monitoring dashboard.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>IT-eASy 2026</title>
+<style>
+:root{color-scheme:dark;--navy:#071426;--panel:#10263d;--cyan:#39d5e6;--gold:#e7c46a;}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#12304a,var(--navy) 58%);color:#eef7ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,440px);text-align:center;background:rgba(16,38,61,.92);border:1px solid #24445e;border-radius:24px;padding:30px 24px;box-shadow:0 18px 60px #0006}
+.logo{width:86px;height:86px;margin:0 auto 18px;border:2px solid var(--cyan);border-radius:24px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:25px;letter-spacing:-1px}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.6px}
+h1{font-size:28px;line-height:1.15;margin:7px 0 8px} p{color:#aebfd0;margin:0 0 24px}
+a.button,button{display:block;width:100%;border:0;border-radius:13px;padding:15px 18px;background:var(--cyan);color:#061521;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer}
+.note{font-size:12px;color:#91a8bd;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">DAR</div>
+<div class="kicker">DEPARTMENT OF AGRARIAN REFORM · PBD DAVAO CITY</div>
+<h1>IT-eASy 2026</h1>
+<p>PILE Monitoring · Android App Launcher</p>
+<a class="button" href="https://script.google.com/macros/s/AKfycbwAuTjhTwsfSKW2TWa1MFpeuUnu2JDCOZTphEJd40jXenX9fh_UCVN-dzI5NQYw8e6s-Q/exec" rel="noopener">Open Live Dashboard</a>
+<div class="note">Requires an internet connection. Dashboard data remains in the existing Google Apps Script and source spreadsheet.</div>
+</main>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
