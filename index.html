@@ -22,14 +22,24 @@
 <link rel="icon" href="icons/icon-192.png">
 <title>IT-eASy 2026</title>
 <style>
-:root{color-scheme:dark;--navy:#071426;--panel:#10263d;--cyan:#39d5e6;--gold:#e7c46a;}
-*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#12304a,var(--navy) 58%);color:#eef7ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(100%,440px);text-align:center;background:rgba(16,38,61,.92);border:1px solid #24445e;border-radius:24px;padding:30px 24px;box-shadow:0 18px 60px #0006}
-.logo{width:86px;height:86px;margin:0 auto 18px;border:2px solid var(--cyan);border-radius:24px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:25px;letter-spacing:-1px}
-.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.6px}
-h1{font-size:28px;line-height:1.15;margin:7px 0 8px} p{color:#aebfd0;margin:0 0 24px}
-a.button,button{display:block;width:100%;border:0;border-radius:13px;padding:15px 18px;background:var(--cyan);color:#061521;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer}
-.note{font-size:12px;color:#91a8bd;margin-top:18px}
+:root{color-scheme:dark;--navy:#071426;--panel:#10263d;--cyan:#39d5e6;--gold:#e7c46a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#12304a,var(--navy) 58%);color:#eef7ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(100%,460px);text-align:center;background:rgba(16,38,61,.96);border:1px solid #24445e;border-radius:24px;padding:28px 24px;box-shadow:0 18px 60px #0007}
+.logo{width:86px;height:86px;margin:0 auto 16px;border:2px solid var(--cyan);border-radius:24px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:25px;letter-spacing:-1px}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.4px}
+h1{font-size:29px;line-height:1.15;margin:8px 0}
+.subtitle{color:#b9c9d8;margin:0 0 22px}
+button,a.button{display:block;width:100%;border:0;border-radius:13px;padding:15px 18px;background:var(--cyan);color:#061521;font-size:16px;font-weight:850;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+a.secondary{display:block;margin-top:12px;border:1px solid #3b5c75;border-radius:13px;padding:13px 16px;color:#eaf6ff;text-decoration:none;font-weight:700}
+.status{margin:16px 0 0;padding:13px;border-radius:12px;background:#0b1d30;color:#b9c9d8;font-size:13px;text-align:left}
+.status strong{color:#fff}
+.instructions{margin:14px 0 0;padding:14px 16px;border:1px solid #35516a;border-radius:12px;text-align:left;font-size:13px;color:#c4d3df}
+.instructions ol{margin:8px 0 0;padding-left:20px}
+.instructions li{margin:5px 0}
+.small{font-size:11px;color:#8fa8bc;margin-top:18px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -37,14 +47,87 @@ a.button,button{display:block;width:100%;border:0;border-radius:13px;padding:15p
 <div class="logo">DAR</div>
 <div class="kicker">DEPARTMENT OF AGRARIAN REFORM · PBD DAVAO CITY</div>
 <h1>IT-eASy 2026</h1>
-<p>PILE Monitoring · Android App Launcher</p>
-<a class="button" href="https://script.google.com/macros/s/AKfycbwAuTjhTwsfSKW2TWa1MFpeuUnu2JDCOZTphEJd40jXenX9fh_UCVN-dzI5NQYw8e6s-Q/exec" rel="noopener">Open Live Dashboard</a>
-<div class="note">Requires an internet connection. Dashboard data remains in the existing Google Apps Script and source spreadsheet.</div>
+<p class="subtitle">PILE Monitoring · Android App</p>
+
+<button id="installBtn" type="button" hidden>INSTALL IT-eASy 2026</button>
+<a class="button" id="dashboardBtn" href="https://script.google.com/macros/s/AKfycbwAuTjhTwsfSKW2TWa1MFpeuUnu2JDCOZTphEJd40jXenX9fh_UCVN-dzI5NQYw8e6s-Q/exec" rel="noopener">OPEN LIVE DASHBOARD</a>
+
+<div class="status" id="installStatus" aria-live="polite">
+<strong>Install on Android:</strong> If the install button appears, tap it and confirm. You can then launch IT-eASy from your home screen.
+</div>
+
+<section class="instructions" id="manualHelp">
+<strong>Don't see the install button?</strong>
+<ol>
+<li>Open this page in <strong>Google Chrome</strong> (not Facebook's in-app browser).</li>
+<li>Tap Chrome's <strong>⋮</strong> menu.</li>
+<li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+<li>Confirm the installation.</li>
+</ol>
+</section>
+
+<div class="small">An internet connection is required. The live dashboard and its data remain on the existing DAR PBD Google Apps Script service.</div>
 </main>
 <script>
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById("installBtn");
+const installStatus = document.getElementById("installStatus");
+const manualHelp = document.getElementById("manualHelp");
+
+function isInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.matchMedia("(display-mode: fullscreen)").matches ||
+         window.navigator.standalone === true;
+}
+
+function showInstalledState() {
+  installBtn.hidden = true;
+  installStatus.innerHTML = "<strong>IT-eASy is installed.</strong> Open it from your Android home screen.";
+  manualHelp.hidden = true;
+}
+
+if (isInstalled()) {
+  showInstalledState();
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installBtn.hidden = false;
+  installStatus.innerHTML = "<strong>Ready to install.</strong> Tap the button above, then confirm when Android asks.";
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    installStatus.innerHTML = "<strong>Install option unavailable in this browser.</strong> Open this page in Google Chrome and use the ⋮ menu, then choose Install app or Add to Home screen.";
+    manualHelp.hidden = false;
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+
+  if (choice && choice.outcome === "accepted") {
+    installBtn.hidden = true;
+    installStatus.innerHTML = "<strong>Installation accepted.</strong> Follow the Android prompt to finish adding IT-eASy to your home screen.";
+  } else {
+    installStatus.innerHTML = "<strong>Installation was not completed.</strong> You can try again from Chrome's ⋮ menu using Install app.";
+    manualHelp.hidden = false;
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  showInstalledState();
+});
+
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
 }
 </script>
 </body>
+</html>
+
 </html>
