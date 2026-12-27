@@ -115,9 +115,20 @@ button { font:inherit; }
 #scene0 .metric-box strong { font-size:21px; margin-bottom:2px; }
 #scene0 .section-heading { margin:10px 0 6px; }
 #scene0 #missionMessage { margin-top:8px !important; font-size:10px; }
-.scene { display:none; height:100%; animation:sceneIn .45s ease; }
-.scene.active { display:block; }
-@keyframes sceneIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+/* One consistent, restrained entrance for every dashboard scene. */
+.scene { display:none; height:100%; }
+.scene.active {
+  display:block;
+  animation:sceneEnter 420ms cubic-bezier(.22,.61,.36,1) both;
+  will-change:opacity,transform;
+}
+@keyframes sceneEnter {
+  from { opacity:0; transform:translate3d(0,8px,0); }
+  to   { opacity:1; transform:translate3d(0,0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.active { animation:none; will-change:auto; }
+}
 .scene-title { font-size:clamp(21px,2.2vw,31px); font-weight:800; line-height:1.12; margin:0 0 8px; }
 .scene-description { color:var(--muted); font-size:11px; line-height:1.5; margin-bottom:17px; }
 .big-number { font-size:clamp(43px,5.4vw,70px); line-height:1; font-weight:850; letter-spacing:-2px; margin:13px 0 7px; }
@@ -246,9 +257,21 @@ button { font:inherit; }
 .calendar-day { min-width:0; min-height:38px; position:relative; border:1px solid rgba(125,170,210,.12); border-radius:6px; color:#dce8f4; background:rgba(20,43,65,.5); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10px; font-weight:750; }
 .calendar-day:hover { border-color:var(--cyan); background:rgba(50,213,237,.09); }
 .calendar-day.outside { opacity:.25; }
-.calendar-day.today { outline:1px solid var(--cyan); outline-offset:1px; color:var(--cyan); }
 .calendar-day.selected { background:rgba(50,213,237,.15); border-color:var(--cyan); box-shadow:0 0 10px rgba(50,213,237,.12); }
 .calendar-day.has-events { border-color:rgba(245,196,81,.42); }
+/* Current date: one consistent border, independent of event styling. Selected-date styling remains in control when both states apply. */
+.calendar-day.today:not(.selected) {
+  appearance:none;
+  outline:none;
+  border:1px solid rgba(50,213,237,.72);
+  background:rgba(50,213,237,.10);
+  color:var(--cyan);
+  box-shadow:inset 0 0 0 1px rgba(50,213,237,.08);
+}
+.calendar-day.today:not(.selected):hover {
+  border-color:rgba(50,213,237,.9);
+  background:rgba(50,213,237,.14);
+}
 .calendar-day-number { line-height:1; }
 .calendar-dots { display:flex; gap:3px; min-height:5px; }
 .calendar-dot { width:4px; height:4px; border-radius:50%; background:var(--gold); }
@@ -1591,48 +1614,350 @@ html,body {
 }
 
 
-
 /* =========================================================
-   FINAL CONSISTENCY PASS — rotation, calendar labels, personnel cards
+   EXECUTIVE FINISH — consistency, legibility, and restraint
+   CSS-only layer. All data, event handlers, synchronization,
+   local snapshot, and service-worker hooks remain untouched.
    ========================================================= */
-.scene { animation:sceneIn .55s cubic-bezier(.22,.75,.25,1); }
-@keyframes sceneIn {
-  from { opacity:0; transform:translate3d(0,14px,0); }
-  to   { opacity:1; transform:translate3d(0,0,0); }
+:root {
+  --surface-1: rgba(17,39,59,.82);
+  --surface-2: rgba(10,27,44,.92);
+  --edge-soft: rgba(139,174,205,.14);
+  --edge-strong: rgba(139,174,205,.23);
+  --text-soft: #a9bbcc;
+}
+
+/* A single visual language across the main work surfaces. */
+.scene-panel,
+.constellation-panel {
+  border-color:var(--edge-soft);
+  border-radius:15px;
+  box-shadow:0 14px 38px rgba(0,0,0,.19),
+             inset 0 1px 0 rgba(255,255,255,.035);
+}
+.scene-panel { padding:20px 22px 15px; }
+.constellation-panel { padding:16px; }
+.scene-top { min-height:27px; }
+.eyebrow,.calendar-kicker,.calendar-side-kicker,.dossier-label {
+  text-shadow:0 0 16px rgba(70,217,237,.12);
+}
+.scene-title { letter-spacing:-.55px; }
+.scene-description { max-width:760px; color:var(--text-soft); }
+
+/* KPI cards: quieter surfaces, clearer labels, consistent accent rails. */
+.kpi-strip { gap:12px; }
+.kpi {
+  border-radius:12px;
+  border-color:var(--edge-soft);
+  background:linear-gradient(145deg,rgba(18,42,63,.96),rgba(9,25,41,.98));
+  box-shadow:0 6px 20px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.kpi::before { width:3px; top:13px; bottom:13px; }
+.kpi-label { color:#9aafc2; }
+.kpi-note { line-height:1.35; }
+.kpi:focus-visible,
+.person-card:focus-visible,
+.calendar-btn:focus-visible,
+.right-tab:focus-visible,
+.small-btn:focus-visible,
+.nav-btn:focus-visible,
+.back-btn:focus-visible,
+.activity-drill:focus-visible,
+.municipality-drilldown:focus-visible {
+  outline:2px solid rgba(70,217,237,.9);
+  outline-offset:3px;
+}
+
+/* Calm, consistent information cards. */
+.metric-box,
+.person-card,
+.followup-stat,
+.dossier-card,
+.calendar-side {
+  border-color:var(--edge-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.metric-box { border-radius:11px; background:linear-gradient(145deg,rgba(22,47,70,.78),rgba(12,29,47,.78)); }
+.person-list { gap:9px; }
+.person-card {
+  min-height:88px;
+  padding:12px 13px;
+  border-radius:10px;
+  background:linear-gradient(145deg,rgba(20,45,67,.78),rgba(12,30,48,.82));
+}
+.person-card:hover,.person-card:focus-visible {
+  border-color:rgba(70,217,237,.48);
+  background:linear-gradient(145deg,rgba(24,55,78,.9),rgba(13,35,54,.92));
+  box-shadow:0 7px 18px rgba(0,0,0,.14);
+}
+.person-name { color:#edf5fb; line-height:1.3; }
+.person-stats { color:#9aafc2; line-height:1.4; }
+.mini-track,.rank-track { background:rgba(125,158,185,.19); }
+
+/* Calendar: clearer separation between the month grid and detail pane. */
+.right-view-tabs {
+  border-color:var(--edge-soft);
+  background:rgba(3,13,24,.56);
+  border-radius:10px;
+}
+.right-tab { min-height:36px; border-radius:7px; }
+.calendar-toolbar { margin-bottom:11px; }
+.calendar-month { letter-spacing:-.25px; }
+.calendar-layout { gap:12px; }
+.calendar-weekdays,.calendar-days { gap:5px; }
+.calendar-weekday { color:#9aafc2; font-size:8px; letter-spacing:.65px; }
+.calendar-day {
+  min-height:40px;
+  border-radius:8px;
+  border-color:rgba(139,174,205,.14);
+  background:linear-gradient(145deg,rgba(22,45,66,.76),rgba(12,29,46,.82));
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.calendar-day:hover { transform:translateY(-1px); }
+.calendar-day.selected {
+  border-color:rgba(70,217,237,.92);
+  background:linear-gradient(145deg,rgba(42,151,173,.22),rgba(24,90,112,.18));
+  box-shadow:inset 0 0 0 1px rgba(70,217,237,.16),0 0 14px rgba(70,217,237,.10);
+}
+.calendar-day.today:not(.selected) {
+  border:1px solid rgba(70,217,237,.72);
+  color:#7de6f2;
+  background:rgba(70,217,237,.075);
+  box-shadow:inset 0 0 0 1px rgba(70,217,237,.06);
+}
+.calendar-day.has-events:not(.today):not(.selected) {
+  border-color:rgba(233,189,98,.38);
+}
+.calendar-side {
+  border-radius:11px;
+  padding:12px;
+  background:linear-gradient(150deg,rgba(19,43,64,.74),rgba(9,25,41,.8));
+}
+.calendar-selected-date { letter-spacing:-.2px; line-height:1.25; }
+.calendar-event { border-radius:8px; padding:8px; background:rgba(5,18,31,.46); }
+.calendar-event-name { font-size:9px; line-height:1.4; }
+.calendar-event-meta { font-size:8px; }
+.calendar-footer-note { line-height:1.45; }
+
+/* Constellation: tactile but restrained tiles and consistent urgency cues. */
+.const-tile {
+  border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.const-tile:hover { transform:translateY(-1px); }
+.priority-box { border-radius:9px; background:rgba(255,255,255,.028); }
+.priority-label { letter-spacing:.5px; }
+.legend-item { color:#9aafc2; }
+
+/* Buttons and footer: consistent shape, contrast, and readable metadata. */
+.small-btn,.calendar-btn,.nav-btn,.back-btn,.remarks-modal-done {
+  border-radius:8px;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.small-btn:hover,.calendar-btn:hover,.nav-btn:hover,.back-btn:hover { transform:translateY(-1px); }
+.scene-footer { border-top-color:var(--edge-soft); }
+.bottom-bar { color:#8198ad; letter-spacing:.08px; }
+
+@media (max-width:900px) {
+  .scene-panel { padding:15px; }
+  .person-card { min-height:82px; }
+  .calendar-day { min-height:36px; }
+}
+@media (max-width:650px) {
+  .scene-panel,.constellation-panel { border-radius:13px; }
+  .person-card { min-height:0; padding:10px; }
+  .calendar-day { min-height:38px; }
+  .calendar-side { padding:11px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .scene { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
 }
-/* Keep the personnel card content in one vertical reading order. */
-#scene1 .person-card {
-  display:flex !important;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:flex-start;
-  gap:6px;
-  min-width:0;
-  height:100%;
+
+
+
+/* =========================================================
+   EXECUTIVE FINISH — balance, contrast and legibility
+   CSS-only overrides; all data and interaction logic preserved.
+   ========================================================= */
+@media (min-width: 901px) {
+  /* Balance the fifth personnel card across the final row instead
+     of leaving an empty half-row beside it. */
+  #scene1 .person-list > .person-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    row-gap: 3px;
+    align-items: center;
+  }
+  #scene1 .person-list > .person-card:last-child .person-name,
+  #scene1 .person-list > .person-card:last-child .person-stats:first-of-type {
+    grid-column: 1;
+  }
+  #scene1 .person-list > .person-card:last-child .mini-track {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+    align-self: center;
+  }
+  #scene1 .person-list > .person-card:last-child .person-stats:last-child {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0 !important;
+    align-self: start;
+  }
 }
-#scene1 .person-card .person-name {
-  min-height:0;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  line-height:1.25;
+
+/* Keep pending ARBOs identifiable without allowing yellow borders
+to dominate the constellation. Urgency classes retain their colors. */
+.const-tile.status-pending:not(.urg-overdue):not(.urg-grace):not(.urg-today):not(.urg-critical):not(.urg-approaching):not(.urg-unscheduled) {
+  color: #E8C978;
+  border-color: rgba(217,184,111,.23);
+  background: rgba(217,184,111,.075);
 }
-#scene1 .person-card .person-stats {
-  margin:0;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  line-height:1.3;
+.const-tile.status-pending:not(.urg-overdue):not(.urg-grace):not(.urg-today):not(.urg-critical):not(.urg-approaching):not(.urg-unscheduled):hover {
+  border-color: rgba(217,184,111,.42);
+  background: rgba(217,184,111,.11);
 }
-#scene1 .person-card .mini-track {
-  width:100%;
-  margin:2px 0;
+
+/* Improve small but useful labels without changing the overall hierarchy. */
+.priority-label { font-size: 7px; letter-spacing: .45px; }
+.legend-item { font-size: 8px; }
+.const-foot { font-size: 8px; }
+.person-stats { font-size: 9.5px; }
+.calendar-weekday { font-size: 8.5px; }
+.calendar-event-meta { font-size: 7.5px; }
+
+/* Slightly more breathing room around priority indicators. */
+.priority-summary { margin-top: 13px; margin-bottom: 10px; gap: 6px; }
+.legend { margin-top: 5px; margin-bottom: 11px; gap: 8px 12px; }
+.const-grid { gap: 6px; }
+
+@media (max-width: 900px) {
+  #scene1 .person-list > .person-card:last-child {
+    display: block;
+    grid-column: auto;
+  }
+  #scene1 .person-list > .person-card:last-child .mini-track { margin-top: 8px; }
+  #scene1 .person-list > .person-card:last-child .person-stats:last-child { margin-top: 6px !important; }
+  .const-grid { gap: 5px; }
 }
-#scene1 .person-card .person-stats:last-child {
-  margin-top:0 !important;
-  white-space:normal;
-  line-height:1.25;
+
+
+
+/* Selected-date activity panel: explicit block layout prevents name/meta collisions. */
+.calendar-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 5px 4px 1px;
+  scrollbar-width: thin;
+  scrollbar-color: #49677f #0a1a2a;
+  overscroll-behavior: contain;
+}
+.calendar-events::-webkit-scrollbar { width: 7px; }
+.calendar-events::-webkit-scrollbar-track {
+  background: #0a1a2a;
+  border-radius: 8px;
+}
+.calendar-events::-webkit-scrollbar-thumb {
+  background: #49677f;
+  border: 1px solid #0a1a2a;
+  border-radius: 8px;
+}
+.calendar-events::-webkit-scrollbar-thumb:hover { background: #36c8df; }
+
+.calendar-event {
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 11px 10px;
+  border: 1px solid rgba(125,170,210,.14);
+  border-radius: 9px;
+  background: rgba(8,22,38,.62);
+  text-align: left;
+  white-space: normal;
+}
+.calendar-event:hover {
+  border-color: rgba(50,213,237,.48);
+  background: rgba(14,36,55,.82);
+}
+.calendar-event-bar {
+  display: block;
+  width: 5px;
+  min-height: 100%;
+  border-radius: 5px;
+}
+.calendar-event-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.calendar-event-name {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #eaf3fb;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.calendar-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.calendar-event-id {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid rgba(50,213,237,.24);
+  border-radius: 4px;
+  color: #8bddeb;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .25px;
+  white-space: nowrap;
+}
+.calendar-event-status,
+.calendar-event-urgency {
+  display: inline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .calendar-events { gap: 7px; padding-right: 3px; }
+  .calendar-event { padding: 10px 9px; gap: 9px; }
+  .calendar-event-name { font-size: 10px; line-height: 1.5; }
+  .calendar-event-meta { font-size: 8px; gap: 4px 6px; }
 }
 
 </style>
@@ -1656,7 +1981,7 @@ html,body {
     <div class="brand-mark">DAR</div>
     <div>
       <div class="brand-kicker">DEPARTMENT OF AGRARIAN REFORM · PBD DAVAO CITY</div>
-      <div class="brand-title">IT-eASy 2026 <span class="brand-exclusive">EXCLUSIVE TO PBD DAVAO CITY</span></div>
+      <div class="brand-title">IT-eASy 2026 <span class="brand-exclusive">PBD DAVAO CITY EDITION</span></div>
       <div class="brand-subtitle">PILE MONITORING COMMAND CENTER</div>
     </div>
   </div>
@@ -2801,11 +3126,16 @@ function renderCalendarEvents() {
   container.innerHTML = rows.map(row => {
     const urgency = getUrgency(row);
     const status = statusLabel(getStatus(row));
-    // Submitted records can have a Submitted urgency label too; never print it twice.
-    const detail = urgency.label && urgency.label !== status ? ` · ${urgency.label}` : "";
     return `<button type="button" class="calendar-event" style="text-align:left;color:inherit;cursor:pointer" onclick="openArboProfile(${row.sequence})" title="Open ARBO profile">
-      <span class="calendar-event-bar ${calendarDotClass(row)}"></span>
-      <span><span class="calendar-event-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span><span class="calendar-event-meta">ARBO ${String(row.sequence).padStart(2,"0")} · ${escapeHtml(status)}${escapeHtml(detail)}</span></span>
+      <span class="calendar-event-bar ${calendarDotClass(row)}" aria-hidden="true"></span>
+      <span class="calendar-event-details">
+        <span class="calendar-event-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span>
+        <span class="calendar-event-meta">
+          <span class="calendar-event-id">ARBO ${String(row.sequence).padStart(2,"0")}</span>
+          <span class="calendar-event-status">${escapeHtml(status)}</span>
+          <span class="calendar-event-urgency">${escapeHtml(urgency.label)}</span>
+        </span>
+      </span>
     </button>`;
   }).join("");
 }
@@ -3101,21 +3431,18 @@ function startSceneRotation() {
 
   let lastAdvance = Date.now();
   sceneTimer = setInterval(() => {
-    // One cadence on every screen size keeps the command-center rotation predictable.
-    const interval = SCENE_INTERVAL;
-
-    // Scene rotation continues whether the constellation or an ARBO profile is open.
+    // One interval on every screen size keeps scene pacing predictable.
     // The user's Pause control remains the only condition that stops rotation.
     if (isPaused) {
       lastAdvance = Date.now();
       return;
     }
 
-    if (Date.now() - lastAdvance >= interval) {
+    if (Date.now() - lastAdvance >= SCENE_INTERVAL) {
       showScene((currentScene + 1) % SCENE_NAMES.length);
       lastAdvance = Date.now();
     }
-  }, 500);
+  }, 250);
 }
 
 function togglePause() {
@@ -3158,4 +3485,3 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
-
