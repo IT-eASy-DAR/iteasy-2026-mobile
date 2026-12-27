@@ -1,0 +1,44 @@
+IT-eASy 2026 — REQUIRED Code.gs PATCH
+
+IMPORTANT: This enables anonymous access to all 73 dashboard rows (ARBO names, locations, assigned personnel, dates, and remarks) through the published web-app URL. Anyone who obtains the URL can retrieve the data. Proceed only because the owner explicitly selected “anyone”. Do not put confidential or personal information in the source sheet.
+
+1) In your existing doGet(e), add this branch BEFORE the existing publicSummary branch (or at least before the branch that serves Index.html):
+
+if (e && e.parameter && e.parameter.action === 'dashboardData') {
+  return getDashboardDataJsonp_(e);
+}
+
+2) Add the following functions anywhere at top level in Code.gs. Keep your existing getDashboardData() unchanged.
+
+function getDashboardDataJsonp_(e) {
+  var callback = String((e && e.parameter && e.parameter.callback) || '');
+  // Accept only a simple JavaScript callback identifier; reject arbitrary code.
+  if (!/^[A-Za-z_$][0-9A-Za-z_$]{0,80}$/.test(callback)) {
+    return ContentService.createTextOutput('/* Invalid callback */')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+
+  var payload;
+  try {
+    payload = getDashboardData();
+    if (!payload || payload.success !== true || !Array.isArray(payload.rows)) {
+      payload = { success: false, error: 'Dashboard data unavailable', rows: [] };
+    }
+  } catch (err) {
+    payload = { success: false, error: String(err), rows: [] };
+  }
+
+  var json = JSON.stringify(payload)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+  return ContentService.createTextOutput(callback + '(' + json + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+3) Save Code.gs, then Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy. Keep access set to “Anyone”.
+4) Test the endpoint in a browser (replace CALLBACK with a simple name):
+   YOUR_EXEC_URL?action=dashboardData&callback=ITeasyTest
+   Expected result begins with ITeasyTest({"success":true,...
+
+The existing action=publicSummary endpoint is not changed. It remains aggregate-only.

@@ -1,133 +1,3113 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071426">
-<meta name="description" content="IT-eASy 2026 — DAR PBD Davao City PILE monitoring dashboard. Open the launcher and access the live dashboard.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="IT-eASy 2026">
-<meta property="og:title" content="IT-eASy 2026 | DAR PBD Davao City">
-<meta property="og:description" content="DAR PBD Davao City PILE Monitoring Dashboard. Open the page to access the live dashboard and Android installation instructions.">
-<meta property="og:url" content="https://it-easy-dar.github.io/iteasy-2026-mobile/">
-<meta property="og:image" content="https://it-easy-dar.github.io/iteasy-2026-mobile/share-preview-v2.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="IT-eASy 2026 — DAR PBD Davao City PILE Monitoring Dashboard">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IT-eASy 2026 | DAR PBD Davao City">
-<meta name="twitter:description" content="DAR PBD Davao City PILE Monitoring Dashboard.">
-<meta name="twitter:image" content="https://it-easy-dar.github.io/iteasy-2026-mobile/share-preview-v2.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<title>IT-eASy 2026</title>
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <style>
-:root{color-scheme:dark;--navy:#071426;--panel:#10263d;--cyan:#39d5e6;--gold:#e7c46a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#12304a,var(--navy) 58%);color:#eef7ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
-main{width:min(100%,460px);text-align:center;background:rgba(16,38,61,.96);border:1px solid #24445e;border-radius:24px;padding:28px 24px;box-shadow:0 18px 60px #0007}
-.logo{width:86px;height:86px;margin:0 auto 16px;border:2px solid var(--cyan);border-radius:24px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:25px;letter-spacing:-1px}
-.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.4px}
-h1{font-size:29px;line-height:1.15;margin:8px 0}
-.subtitle{color:#b9c9d8;margin:0 0 22px}
-button,a.button{display:block;width:100%;border:0;border-radius:13px;padding:15px 18px;background:var(--cyan);color:#061521;font-size:16px;font-weight:850;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.65;cursor:default}
-a.secondary{display:block;margin-top:12px;border:1px solid #3b5c75;border-radius:13px;padding:13px 16px;color:#eaf6ff;text-decoration:none;font-weight:700}
-.status{margin:16px 0 0;padding:13px;border-radius:12px;background:#0b1d30;color:#b9c9d8;font-size:13px;text-align:left}
-.status strong{color:#fff}
-.instructions{margin:14px 0 0;padding:14px 16px;border:1px solid #35516a;border-radius:12px;text-align:left;font-size:13px;color:#c4d3df}
-.instructions ol{margin:8px 0 0;padding-left:20px}
-.instructions li{margin:5px 0}
-.small{font-size:11px;color:#8fa8bc;margin-top:18px}
-[hidden]{display:none!important}
+:root {
+  --bg:#07111f;
+  --panel:#0d1b2d;
+  --line:rgba(125,170,210,.17);
+  --cyan:#32d5ed;
+  --gold:#f5c451;
+  --green:#35d69a;
+  --orange:#ffad48;
+  --red:#ff626f;
+  --white:#f1f6fc;
+  --muted:#8fa5bd;
+}
+
+* { box-sizing:border-box; }
+html,body {
+  width:100%; height:100%; margin:0; overflow:hidden;
+  background:radial-gradient(ellipse at 12% 0%,rgba(25,105,139,.14),transparent 34%),radial-gradient(ellipse at 92% 100%,rgba(25,76,116,.12),transparent 38%),var(--bg); color:var(--white);
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+button { font:inherit; }
+
+.dashboard {
+  width:100vw; height:100vh; min-height:500px;
+  padding:14px 18px 12px;
+  display:flex; flex-direction:column; gap:11px;
+  overflow:hidden;
+}
+
+/* HEADER — DAR PBD DAVAO CITY IDENTITY */
+.topbar {
+  height:66px; min-height:66px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid var(--line); padding:0 3px 9px;
+}
+.brand { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand-mark {
+  width:48px; height:48px; flex:0 0 48px; border:1px solid rgba(50,213,237,.55);
+  border-radius:13px; display:grid; place-items:center;
+  color:var(--cyan); font-size:20px; font-weight:900; letter-spacing:-1px;
+  background:linear-gradient(145deg,rgba(50,213,237,.16),rgba(10,25,42,.8));
+  box-shadow:0 0 18px rgba(50,213,237,.09),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.brand-kicker { color:var(--gold); font-size:9px; font-weight:850; letter-spacing:2px; margin-bottom:2px; }
+.brand-title { font-size:20px; line-height:1.05; font-weight:850; letter-spacing:1.2px; }
+.brand-subtitle { font-size:8px; color:var(--muted); letter-spacing:1.65px; margin-top:4px; }
+.brand-exclusive { display:inline-block; margin-left:7px; padding:3px 6px; border:1px solid rgba(245,196,81,.48); border-radius:4px; color:var(--gold); font-size:7px; font-weight:850; letter-spacing:1px; vertical-align:2px; white-space:nowrap; }
+.top-right { display:flex; align-items:center; gap:18px; }
+.live-indicator { display:flex; align-items:center; gap:7px; font-size:10px; color:var(--green); letter-spacing:1px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.8s infinite; }
+@keyframes pulse { 50% { opacity:.35; } }
+.clock { text-align:right; font-size:18px; font-weight:750; letter-spacing:1px; font-variant-numeric:tabular-nums; }
+.clock-date { font-size:9px; color:var(--muted); margin-top:2px; }
+
+/* KPI */
+.kpi-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; min-height:79px; }
+.kpi {
+  padding:11px 15px; border:1px solid var(--line); border-radius:10px;
+  background:linear-gradient(135deg,rgba(17,39,61,.95),rgba(10,25,42,.95));
+  overflow:hidden;
+  cursor:pointer; text-align:left; color:inherit; font:inherit; width:100%;
+  transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.kpi:hover,.kpi:focus-visible { border-color:var(--cyan); transform:translateY(-2px); box-shadow:0 0 0 1px rgba(45,210,235,.18),0 8px 22px rgba(0,0,0,.18); outline:none; }
+.kpi:active { transform:translateY(0); }
+.kpi-label { color:var(--muted); font-size:9px; letter-spacing:1.2px; text-transform:uppercase; }
+.kpi-value { font-size:27px; line-height:1.1; font-weight:800; margin-top:5px; font-variant-numeric:tabular-nums; }
+.kpi-note { font-size:9px; color:var(--muted); margin-top:3px; }
+.cyan { color:var(--cyan); }
+.gold { color:var(--gold); }
+.green { color:var(--green); }
+.red { color:var(--red); }
+.orange { color:var(--orange); }
+
+/* PROGRESS */
+.target-area { min-height:35px; display:flex; align-items:center; gap:13px; padding:0 3px; }
+.target-label { white-space:nowrap; color:var(--muted); font-size:10px; letter-spacing:.8px; }
+.progress-track { flex:1; height:7px; background:#1b3045; border-radius:20px; overflow:hidden; }
+.progress-fill { height:100%; width:0%; border-radius:20px; background:linear-gradient(90deg,#159cba,var(--cyan)); transition:width .6s ease; }
+.progress-value { min-width:75px; text-align:right; font-size:11px; font-weight:750; color:var(--cyan); }
+
+/* MAIN */
+.main-layout {
+  flex:1; min-height:0;
+  display:grid; grid-template-columns:minmax(0,1.45fr) minmax(340px,.85fr);
+  gap:12px;
+}
+.scene-panel,.constellation-panel {
+  min-height:0; overflow:hidden; position:relative;
+  border:1px solid var(--line); border-radius:13px;
+  background:linear-gradient(145deg,rgba(14,31,50,.97),rgba(8,22,38,.97));
+  box-shadow:0 12px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+/* LEFT SCENES */
+.scene-panel { padding:19px 21px 15px; display:flex; flex-direction:column; }
+.scene-top { display:flex; align-items:center; justify-content:space-between; min-height:25px; }
+.eyebrow { color:var(--cyan); font-size:9px; letter-spacing:2px; font-weight:800; }
+.scene-counter { color:var(--muted); font-size:10px; letter-spacing:1px; }
+.scene-content { flex:1; min-height:0; padding-top:12px; overflow:hidden; }
+#scene0 { display:none; }
+#scene0.active { display:block; }
+#scene0 .scene-title { margin-bottom:5px; }
+#scene0 .scene-description { margin-bottom:9px; }
+#scene0 .big-number { font-size:clamp(42px,4.8vw,62px); margin:8px 0 4px; }
+#scene0 .metric-row { gap:8px; margin-top:11px; }
+#scene0 .metric-box { padding:9px 11px; }
+#scene0 .metric-box strong { font-size:21px; margin-bottom:2px; }
+#scene0 .section-heading { margin:10px 0 6px; }
+#scene0 #missionMessage { margin-top:8px !important; font-size:10px; }
+.scene { display:none; height:100%; animation:sceneIn .45s ease; }
+.scene.active { display:block; }
+@keyframes sceneIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+.scene-title { font-size:clamp(21px,2.2vw,31px); font-weight:800; line-height:1.12; margin:0 0 8px; }
+.scene-description { color:var(--muted); font-size:11px; line-height:1.5; margin-bottom:17px; }
+.big-number { font-size:clamp(43px,5.4vw,70px); line-height:1; font-weight:850; letter-spacing:-2px; margin:13px 0 7px; }
+.big-caption { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+.metric-row { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:19px; }
+.metric-box { padding:12px; border:1px solid var(--line); border-radius:9px; background:rgba(20,43,65,.58); min-width:0; }
+.metric-box strong { display:block; font-size:23px; margin-bottom:4px; }
+.metric-box span { display:block; color:var(--muted); font-size:9px; line-height:1.3; }
+.section-heading { font-size:12px; font-weight:750; letter-spacing:.7px; margin:13px 0 9px; }
+.rank-list,.person-list,.activity-list { display:flex; flex-direction:column; gap:8px; max-height:300px; overflow:hidden; }
+.person-list { display:grid; grid-template-columns:repeat(2,1fr); }
+.person-card { display:block; width:100%; text-align:left; color:inherit; font:inherit; padding:10px 11px; border:1px solid var(--line); background:rgba(20,43,65,.58); border-radius:8px; min-width:0; cursor:pointer; transition:border-color .18s ease,background .18s ease,transform .18s ease; }.person-card:hover,.person-card:focus-visible { border-color:var(--cyan); background:rgba(25,60,82,.78); transform:translateY(-1px); outline:none; }
+.person-name { font-size:11px; font-weight:750; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.person-stats { font-size:9px; color:var(--muted); margin-top:5px; }
+.mini-track,.rank-track { height:5px; background:#20374d; border-radius:10px; margin-top:8px; overflow:hidden; }
+.mini-fill { height:100%; background:var(--green); border-radius:10px; }
+.rank-row { display:grid; grid-template-columns:minmax(90px,1fr) 1.2fr 45px; align-items:center; gap:9px; font-size:10px; }
+.rank-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.rank-fill { height:100%; border-radius:10px; background:linear-gradient(90deg,#168eae,var(--cyan)); }
+.rank-value { text-align:right; color:var(--cyan); font-weight:750; }
+.activity-item { display:grid; grid-template-columns:8px 1fr auto; align-items:center; gap:9px; padding:9px 10px; border-radius:7px; background:rgba(20,43,65,.55); border:1px solid rgba(125,170,210,.10); font-size:10px; min-width:0; }
+.activity-dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
+.activity-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.activity-date { color:var(--muted); font-size:9px; }
+.empty-state { color:var(--muted); font-size:11px; padding:18px 0; }
+
+.scene-footer { min-height:31px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:9px; }
+.scene-dots { display:flex; gap:6px; align-items:center; }
+.scene-dot { width:6px; height:6px; border-radius:10px; background:#40566b; border:0; padding:0; cursor:pointer; }
+.scene-dot.active { width:21px; background:var(--cyan); }
+.control-group { display:flex; gap:6px; }
+.small-btn { border:1px solid var(--line); background:rgba(24,48,70,.7); color:#c8d8e8; border-radius:6px; padding:5px 9px; font-size:9px; cursor:pointer; }
+.small-btn:hover { border-color:var(--cyan); color:var(--cyan); }
+
+
+/* CONSTELLATION */
+.constellation-panel { padding:15px; display:flex; flex-direction:column; }
+.const-head { display:flex; align-items:center; justify-content:space-between; min-height:26px; gap:8px; }
+.const-title { font-size:12px; font-weight:800; letter-spacing:1.1px; }
+.const-count { font-size:9px; color:var(--muted); white-space:nowrap; }
+
+.priority-summary {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px; margin:11px 0 8px;
+}
+.priority-box {
+  min-width:0; border-radius:7px; padding:7px 5px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--line); text-align:center;
+}
+.priority-number { display:block; font-size:18px; line-height:1.1; font-weight:850; }
+.priority-label { display:block; font-size:7px; letter-spacing:.4px; color:var(--muted); margin-top:4px; text-transform:uppercase; white-space:nowrap; }
+.priority-box.overdue { border-color:rgba(255,98,111,.35); }
+.priority-box.today { border-color:rgba(255,173,72,.35); }
+.priority-box.critical { border-color:rgba(245,196,81,.35); }
+.priority-box.approaching { border-color:rgba(50,213,237,.35); }
+.priority-box.grace { border-color:rgba(180,140,255,.42); }
+.priority-number.purple { color:#c9adff; }
+
+.legend {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+  margin:4px 0 10px;
+}
+.legend-item { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:8px; white-space:nowrap; }
+.legend-dot { width:7px; height:7px; border-radius:50%; }
+.legend-submitted { background:var(--green); }
+.legend-ongoing { background:var(--cyan); }
+.legend-pending { background:var(--gold); }
+.legend-urgency { width:10px; height:10px; border:2px solid var(--red); border-radius:3px; }
+.legend-grace { width:8px; height:8px; border-radius:50%; background:#b48cff; box-shadow:0 0 7px rgba(180,140,255,.45); }
+
+.const-grid {
+  flex:1; min-height:0;
+  display:grid; grid-template-columns:repeat(9,minmax(0,1fr));
+  grid-auto-rows:minmax(23px,1fr); gap:5px;
+}
+.const-tile {
+  border:2px solid rgba(245,196,81,.28);
+  background:rgba(245,196,81,.10);
+  color:var(--gold); border-radius:6px;
+  font-size:10px; font-weight:800; cursor:pointer;
+  min-width:0; padding:0; position:relative;
+  transition:transform .15s,box-shadow .15s;
+}
+.const-tile:hover { transform:scale(1.08); z-index:2; box-shadow:0 0 12px rgba(50,213,237,.25); }
+.const-tile:focus-visible { outline:2px solid #fff; outline-offset:2px; z-index:3; }
+/* Center the 73rd tile instead of leaving it stranded at the far left. */
+.const-tile:last-child:nth-child(9n + 1) { grid-column:5; }
+.const-tile.status-submitted { background:rgba(53,214,154,.15); color:var(--green); border-color:rgba(53,214,154,.3); }
+.const-tile.status-ongoing { background:rgba(50,213,237,.14); color:var(--cyan); border-color:rgba(50,213,237,.3); }
+.const-tile.status-pending { background:rgba(245,196,81,.12); color:var(--gold); border-color:rgba(245,196,81,.3); }
+
+/* Urgency border overrides status border; fill still shows implementation status. */
+.const-tile.urg-overdue { border:2px solid var(--red); box-shadow:0 0 8px rgba(255,98,111,.35); animation:overduePulse 2.4s infinite; }
+.const-tile.urg-grace { border:2px solid #b48cff; box-shadow:0 0 6px rgba(180,140,255,.25); }
+.const-tile.urg-today { border:2px solid var(--orange); box-shadow:0 0 8px rgba(255,173,72,.3); }
+.const-tile.urg-critical { border:2px solid var(--gold); box-shadow:0 0 6px rgba(245,196,81,.24); }
+.const-tile.urg-approaching { border:2px solid var(--cyan); }
+.const-tile.urg-unscheduled { border:2px dashed #71859b; }
+.const-tile.selected { outline:2px solid #fff; outline-offset:1px; }
+@keyframes overduePulse {
+  0%,100% { box-shadow:0 0 5px rgba(255,98,111,.25); }
+  50% { box-shadow:0 0 13px rgba(255,98,111,.65); }
+}
+
+.const-foot { border-top:1px solid var(--line); margin-top:9px; padding-top:8px; display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:8px; }
+.const-foot strong { color:var(--red); }
+
+/* ALTERNATE CONSTELLATION / CALENDAR SHEET */
+.right-view-tabs { display:flex; gap:6px; margin:10px 0 9px; padding:3px; border:1px solid var(--line); border-radius:9px; background:rgba(4,15,27,.48); }
+.right-tab { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; border:1px solid transparent; border-radius:6px; padding:8px 7px; background:transparent; color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.55px; cursor:pointer; transition:all .18s ease; }
+.right-tab:hover { color:var(--white); background:rgba(50,213,237,.06); }
+.right-tab.active { color:var(--cyan); border-color:rgba(50,213,237,.25); background:linear-gradient(135deg,rgba(50,213,237,.13),rgba(50,213,237,.045)); box-shadow:inset 0 0 14px rgba(50,213,237,.04); }
+.tab-count { min-width:17px; padding:2px 5px; border-radius:10px; color:var(--cyan); background:rgba(50,213,237,.12); font-size:8px; }
+.calendar-view { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; animation:sceneIn .25s ease; }
+.calendar-kicker { color:var(--cyan); font-size:8px; font-weight:800; letter-spacing:1.5px; margin-bottom:4px; }
+.calendar-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 0 10px; }
+.calendar-month { font-size:17px; font-weight:850; letter-spacing:.2px; }
+.calendar-actions { display:flex; align-items:center; gap:5px; }
+.calendar-btn { border:1px solid var(--line); color:#d9e8f5; background:rgba(24,48,70,.75); border-radius:6px; padding:6px 9px; font-size:10px; cursor:pointer; }
+.calendar-btn:hover { border-color:var(--cyan); color:var(--cyan); }
+.calendar-layout { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(170px,.88fr); gap:10px; flex:1; min-height:0; }
+.calendar-main { min-width:0; display:flex; flex-direction:column; }
+.calendar-weekdays,.calendar-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.calendar-weekday { text-align:center; color:var(--muted); font-size:8px; font-weight:750; padding:4px 0; letter-spacing:.4px; }
+.calendar-day { min-width:0; min-height:38px; position:relative; border:1px solid rgba(125,170,210,.12); border-radius:6px; color:#dce8f4; background:rgba(20,43,65,.5); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10px; font-weight:750; }
+.calendar-day:hover { border-color:var(--cyan); background:rgba(50,213,237,.09); }
+.calendar-day.outside { opacity:.25; }
+.calendar-day.today { outline:1px solid var(--cyan); outline-offset:1px; color:var(--cyan); }
+.calendar-day.selected { background:rgba(50,213,237,.15); border-color:var(--cyan); box-shadow:0 0 10px rgba(50,213,237,.12); }
+.calendar-day.has-events { border-color:rgba(245,196,81,.42); }
+.calendar-day-number { line-height:1; }
+.calendar-dots { display:flex; gap:3px; min-height:5px; }
+.calendar-dot { width:4px; height:4px; border-radius:50%; background:var(--gold); }
+.calendar-dot.overdue { background:var(--red); }.calendar-dot.grace { background:#b48cff; }.calendar-dot.today { background:var(--orange); }.calendar-dot.upcoming { background:var(--cyan); }
+.calendar-side { min-width:0; border:1px solid var(--line); background:rgba(20,43,65,.42); border-radius:9px; padding:10px; display:flex; flex-direction:column; min-height:0; }
+.calendar-side-kicker { color:var(--cyan); font-size:8px; font-weight:800; letter-spacing:1.3px; }
+.calendar-selected-date { font-size:14px; font-weight:850; margin:5px 0 2px; }
+.calendar-event-count { color:var(--muted); font-size:8px; margin-bottom:8px; }
+.calendar-events { display:flex; flex-direction:column; gap:5px; overflow:auto; min-height:0; }
+.calendar-event { display:grid; grid-template-columns:4px minmax(0,1fr); gap:7px; align-items:start; padding:7px; border:1px solid rgba(125,170,210,.10); border-radius:6px; background:rgba(8,22,38,.45); }
+.calendar-event-bar { width:4px; height:100%; min-height:22px; border-radius:4px; background:var(--gold); }
+.calendar-event-bar.overdue { background:var(--red); }.calendar-event-bar.grace { background:#b48cff; }.calendar-event-bar.today { background:var(--orange); }.calendar-event-bar.upcoming { background:var(--cyan); }
+.calendar-event-name { color:#eaf3fb; font-size:8px; font-weight:750; line-height:1.3; }
+.calendar-event-meta { color:var(--muted); font-size:7px; margin-top:3px; line-height:1.3; }
+.calendar-empty { color:var(--muted); font-size:9px; line-height:1.45; padding:9px 2px; }
+.calendar-legend { display:flex; flex-wrap:wrap; gap:7px 12px; padding-top:8px; color:var(--muted); font-size:8px; }
+.calendar-legend span { display:flex; align-items:center; gap:5px; }.calendar-legend i { width:6px; height:6px; border-radius:50%; display:inline-block; background:var(--cyan); }
+.calendar-legend .lg-overdue { background:var(--red); }.calendar-legend .lg-grace { background:#b48cff; }.calendar-legend .lg-today { background:var(--orange); }
+.calendar-footer-note { color:#7189a1; font-size:7px; padding-top:7px; border-top:1px solid var(--line); margin-top:7px; }
+@media(max-width:1050px) { .calendar-layout { grid-template-columns:1fr; overflow:auto; }.calendar-side { min-height:115px; }.calendar-day { min-height:31px; } }
+@media(max-width:650px) { .right-tab { font-size:8px; }.calendar-day { min-height:28px; } }
+
+/* PROFILE */
+.profile-view { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; animation:sceneIn .3s ease; }
+.profile-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:9px 0 11px; }
+.back-btn { background:rgba(50,213,237,.10); border:1px solid rgba(50,213,237,.3); color:var(--cyan); padding:7px 10px; border-radius:6px; font-size:9px; font-weight:750; cursor:pointer; }
+.profile-index { color:var(--muted); font-size:9px; letter-spacing:.5px; }
+.profile-name { font-size:clamp(15px,1.5vw,20px); font-weight:850; line-height:1.2; overflow-wrap:anywhere; margin-bottom:8px; }
+.profile-status-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.status-badge { display:inline-flex; padding:5px 9px; border-radius:20px; font-size:9px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; }
+.status-badge.submitted { color:var(--green); background:rgba(53,214,154,.12); border:1px solid rgba(53,214,154,.25); }
+.status-badge.ongoing { color:var(--cyan); background:rgba(50,213,237,.12); border:1px solid rgba(50,213,237,.25); }
+.status-badge.pending { color:var(--gold); background:rgba(245,196,81,.12); border:1px solid rgba(245,196,81,.25); }
+
+.profile-alert { padding:9px 10px; border-radius:7px; margin-bottom:8px; font-size:10px; font-weight:750; line-height:1.35; }
+.profile-alert.overdue { color:#ff929a; background:rgba(255,98,111,.10); border:1px solid rgba(255,98,111,.3); }
+.profile-alert.grace { color:#c9adff; background:rgba(180,140,255,.09); border:1px solid rgba(180,140,255,.28); }
+.profile-alert.today { color:#ffc078; background:rgba(255,173,72,.10); border:1px solid rgba(255,173,72,.3); }
+.profile-alert.critical { color:#f5d98d; background:rgba(245,196,81,.09); border:1px solid rgba(245,196,81,.28); }
+.profile-alert.approaching { color:#8de8f3; background:rgba(50,213,237,.08); border:1px solid rgba(50,213,237,.25); }
+.profile-alert.later,.profile-alert.unscheduled { color:#b7c6d5; background:rgba(113,133,155,.08); border:1px solid rgba(113,133,155,.2); }
+.profile-alert.completed { color:#91e8c4; background:rgba(53,214,154,.08); border:1px solid rgba(53,214,154,.22); }
+
+.profile-section-label { color:var(--cyan); font-size:8px; font-weight:800; letter-spacing:1.5px; margin:8px 0 6px; text-transform:uppercase; }
+.profile-fields { display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:0 0 auto; }
+.profile-field { min-width:0; border:1px solid rgba(125,170,210,.13); background:rgba(20,43,65,.52); padding:7px 8px; border-radius:7px; }
+.profile-field.wide { grid-column:1/-1; }
+.field-label { color:var(--muted); font-size:7px; letter-spacing:.8px; text-transform:uppercase; margin-bottom:4px; }
+.field-value { color:#e8f1fa; font-size:9px; font-weight:650; line-height:1.35; overflow-wrap:anywhere; }
+.profile-personnel { display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:0 0 auto; }
+.personnel-chip { border:1px solid rgba(50,213,237,.16); background:rgba(50,213,237,.06); border-radius:7px; padding:7px; min-width:0; }
+.profile-navigation { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; padding-top:9px; }
+.nav-btn { border:1px solid var(--line); border-radius:7px; padding:9px 8px; color:#dce9f5; background:rgba(23,47,70,.8); cursor:pointer; font-size:9px; font-weight:750; }
+.nav-btn:hover { color:var(--cyan); border-color:var(--cyan); }
+
+/* FOOTER */
+.bottom-bar { min-height:19px; display:flex; justify-content:space-between; align-items:center; gap:10px; color:#6f879f; font-size:9px; }
+.sync-status { display:flex; align-items:center; gap:6px; }
+.sync-dot { width:6px; height:6px; border-radius:50%; background:var(--green); }
+.sync-dot.error { background:var(--red); }
+.sync-dot.offline { background:var(--orange); }
+
+@media(max-height:760px) and (min-width:901px) {
+  .dashboard { padding-top:9px; padding-bottom:8px; gap:7px; }
+  .topbar { height:58px; min-height:58px; }
+  .kpi-strip { min-height:70px; }
+  .scene-panel { padding:13px 17px 11px; }
+  .constellation-panel { padding:12px; }
+  .priority-box { padding:5px 3px; }
+  .legend { gap:6px 9px; margin:3px 0 7px; }
+}
+@media(max-width:900px) {
+  .dashboard { padding:9px; gap:7px; }
+  .main-layout { grid-template-columns:minmax(0,1.2fr) minmax(300px,.9fr); }
+  .scene-panel { padding:13px; }
+  .constellation-panel { padding:10px; }
+  .kpi { padding:8px 10px; }
+  .kpi-value { font-size:22px; }
+}
+@media(max-width:650px) {
+  .dashboard { min-height:0; }
+  .main-layout { grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+  .kpi-strip { grid-template-columns:repeat(2,1fr); }
+  .topbar { height:52px; min-height:52px; }
+  .brand-mark { width:38px; height:38px; flex-basis:38px; font-size:16px; }
+  .brand-kicker { font-size:7px; letter-spacing:1px; }
+  .brand-title { font-size:14px; }
+  .brand-subtitle { font-size:6px; letter-spacing:1px; }
+  .brand-exclusive { font-size:6px; margin-left:3px; padding:2px 4px; }
+  .clock { font-size:14px; }
+  .const-grid { grid-template-columns:repeat(9,minmax(0,1fr)); }
+}
+
+.municipality-drilldown{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;border-radius:7px;padding:4px 6px;transition:background .18s ease,transform .18s ease}
+.municipality-drilldown:hover,.municipality-drilldown:focus-visible{background:rgba(48,205,226,.10);outline:1px solid rgba(48,205,226,.45);transform:translateX(2px)}
+.municipality-drilldown:hover .rank-name{color:var(--cyan)}
+.rank-percent{opacity:.72;font-size:9px}
+
+/* Interactive data affordances */
+.drill-metric,.drill-priority,.activity-drill{cursor:pointer;font:inherit;text-align:inherit;color:inherit;}
+.drill-metric,.drill-priority{transition:transform .16s ease,border-color .16s ease,background .16s ease;}
+.drill-metric:hover,.drill-priority:hover,.activity-drill:hover{border-color:var(--cyan);background:rgba(39,190,215,.09);transform:translateY(-1px);}
+.activity-drill{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;}
+.activity-drill:focus-visible,.drill-metric:focus-visible,.drill-priority:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+
+
+
+/* OPERATIONAL RADAR — refined command-centre treatment */
+#scene3 .scene-title { letter-spacing:-.7px; margin-bottom:5px; }
+#scene3 .scene-description { margin-bottom:13px; max-width:680px; }
+#scene3 .metric-row { gap:10px; margin-top:0; }
+#scene3 .metric-box {
+  position:relative; overflow:hidden; min-height:68px; padding:11px 13px 10px 15px;
+  border-radius:11px; text-align:left; background:linear-gradient(135deg,rgba(22,47,70,.92),rgba(13,31,49,.88));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035); transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+#scene3 .metric-box::before { content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:0 4px 4px 0; background:currentColor; opacity:.9; }
+#scene3 .metric-box:hover { transform:translateY(-2px); background:linear-gradient(135deg,rgba(27,58,82,.98),rgba(14,36,56,.96)); }
+#scene3 .metric-box strong { font-size:25px; line-height:1; margin:0 0 7px; }
+#scene3 .metric-box span { font-size:8px; letter-spacing:1.15px; font-weight:750; }
+#scene3 .section-heading { display:flex; align-items:center; gap:9px; margin:15px 0 8px; font-size:9px; letter-spacing:1.35px; color:#dce9f5; }
+#scene3 .section-heading::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,rgba(110,151,184,.28),transparent); }
+#scene3 .radar-queue-note { color:var(--muted); font-size:8px; letter-spacing:.7px; font-weight:600; white-space:nowrap; }
+#scene3 .activity-list { gap:6px; max-height:calc(100% - 180px); overflow-y:auto; padding:1px 4px 2px 1px; scrollbar-width:thin; scrollbar-color:#35516a transparent; }
+#scene3 .radar-row {
+  display:grid; grid-template-columns:30px minmax(0,1fr) auto 18px; align-items:center; gap:11px;
+  width:100%; min-height:53px; padding:8px 11px; border-radius:9px; text-align:left;
+  color:inherit; font:inherit; background:linear-gradient(100deg,rgba(19,43,64,.82),rgba(13,31,49,.68));
+  border:1px solid rgba(127,165,197,.13); cursor:pointer; transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+#scene3 .radar-row:hover,#scene3 .radar-row:focus-visible { transform:translateX(2px); border-color:rgba(50,213,237,.55); background:linear-gradient(100deg,rgba(24,58,81,.96),rgba(15,39,59,.92)); box-shadow:0 5px 18px rgba(0,0,0,.12); outline:none; }
+#scene3 .radar-index { display:grid; place-items:center; width:27px; height:27px; border-radius:7px; font-size:9px; font-weight:850; color:#9db2c7; background:rgba(130,158,185,.10); }
+#scene3 .radar-main { min-width:0; display:flex; flex-direction:column; gap:4px; }
+#scene3 .radar-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:750; color:#edf5fc; }
+#scene3 .radar-detail { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#91a8bd; font-size:8px; line-height:1.25; }
+#scene3 .radar-separator { color:#526d85; padding:0 4px; }
+#scene3 .radar-status { white-space:nowrap; border-radius:20px; padding:5px 8px; font-size:7px; font-weight:850; letter-spacing:.65px; border:1px solid currentColor; }
+#scene3 .radar-overdue .radar-index,#scene3 .radar-overdue .radar-status { color:#ff7784; background:rgba(255,98,111,.10); }
+#scene3 .radar-grace .radar-index,#scene3 .radar-grace .radar-status { color:#c5a5ff; background:rgba(180,140,255,.10); }
+#scene3 .radar-today .radar-index,#scene3 .radar-today .radar-status { color:#ffb36b; background:rgba(255,173,72,.10); }
+#scene3 .radar-critical .radar-index,#scene3 .radar-critical .radar-status { color:#f2d17a; background:rgba(245,196,81,.09); }
+#scene3 .radar-approaching .radar-index,#scene3 .radar-approaching .radar-status { color:#54d9ed; background:rgba(50,213,237,.09); }
+#scene3 .radar-later .radar-index,#scene3 .radar-later .radar-status { color:#9aafc3; background:rgba(130,158,185,.08); }
+#scene3 .radar-open { color:#6f8aa3; font-size:14px; text-align:center; transition:color .18s ease,transform .18s ease; }
+#scene3 .radar-row:hover .radar-open { color:var(--cyan); transform:translate(1px,-1px); }
+@media (max-width:760px) {
+  #scene3 .radar-row { grid-template-columns:25px minmax(0,1fr) auto; gap:7px; }
+  #scene3 .radar-open { display:none; }
+  #scene3 .radar-status { font-size:6px; padding:4px 6px; }
+  #scene3 .radar-name { font-size:10px; }
+}
+
+/* SUBMISSION ACTIVITY — executive activity feed */
+#scene4 { position:relative; display:flex; flex-direction:column; min-height:0; }
+#scene4 .scene-description { margin-bottom:13px; }
+#scene4 .metric-row { gap:12px; margin-top:14px; }
+#scene4 .metric-box { position:relative; min-height:82px; padding:13px 15px 11px; border-radius:11px; background:linear-gradient(135deg,rgba(20,46,69,.94),rgba(12,30,48,.88)); box-shadow:inset 0 1px 0 rgba(255,255,255,.035); transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+#scene4 .metric-box::after { content:""; position:absolute; left:15px; right:15px; bottom:0; height:2px; border-radius:3px; background:linear-gradient(90deg,rgba(48,210,174,.65),transparent); opacity:.55; }
+#scene4 .metric-box strong { font-size:29px; letter-spacing:-.8px; margin-bottom:5px; }
+#scene4 .metric-box span { font-size:9px; letter-spacing:.65px; font-weight:700; }
+#scene4 .drill-metric:hover { transform:translateY(-2px); border-color:var(--cyan); background:linear-gradient(135deg,rgba(25,60,83,.98),rgba(13,35,54,.96)); }
+#scene4 .submission-heading-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 9px; }
+#scene4 .submission-heading-row .section-heading { margin:0; }
+#scene4 .submission-count { color:var(--muted); font-size:9px; letter-spacing:1px; font-weight:700; }
+#scene4 .submission-list { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(48px,auto)); align-content:start; gap:8px 10px; overflow:hidden; padding:2px 1px 4px; }
+#scene4 .submission-card { display:grid; grid-template-columns:20px 24px minmax(0,1fr) auto 10px; align-items:center; gap:7px; width:100%; min-width:0; min-height:50px; padding:7px 9px; border:1px solid rgba(125,170,210,.13); border-radius:10px; background:linear-gradient(120deg,rgba(20,43,65,.78),rgba(15,35,54,.72)); color:inherit; text-align:left; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+#scene4 .submission-card:hover,#scene4 .submission-card:focus-visible { transform:translateY(-2px); border-color:rgba(48,210,174,.65); background:linear-gradient(120deg,rgba(23,58,75,.92),rgba(16,42,60,.9)); outline:none; }
+#scene4 .submission-rank { color:#71899e; font-size:10px; font-weight:800; font-variant-numeric:tabular-nums; }
+#scene4 .submission-check { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; color:#42d7aa; background:rgba(54,211,164,.12); border:1px solid rgba(54,211,164,.18); font-size:13px; font-weight:900; }
+#scene4 .submission-copy { display:flex; flex-direction:column; min-width:0; gap:4px; }
+#scene4 .submission-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:750; color:#edf5fb; }
+#scene4 .submission-meta { color:var(--muted); font-size:9px; }
+#scene4 .submission-meta span { padding:0 3px; color:#607d91; }
+#scene4 .submission-date { display:flex; flex-direction:column; align-items:flex-end; gap:3px; white-space:nowrap; }
+#scene4 .submission-date strong { color:#c5d6e4; font-size:10px; font-weight:700; }
+#scene4 .submission-date small { color:#6f8ba0; font-size:7px; letter-spacing:1px; font-weight:800; }
+#scene4 .submission-arrow { color:#4bd8d9; font-size:14px; opacity:.7; }
+#scene4 .submission-list.density-dense,
+#scene4 .submission-list.density-ultra { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(44px,auto)); gap:7px 9px; overflow:hidden; }
+#scene4 .submission-list.density-dense .submission-card,
+#scene4 .submission-list.density-ultra .submission-card { min-height:46px; padding:6px 8px; grid-template-columns:18px 22px minmax(0,1fr) auto 9px; gap:6px; border-radius:8px; }
+#scene4 .submission-list.density-dense .submission-check,
+#scene4 .submission-list.density-ultra .submission-check { width:20px; height:20px; border-radius:6px; font-size:10px; }
+#scene4 .submission-list.density-dense .submission-name { font-size:10px; }
+#scene4 .submission-list.density-dense .submission-meta { font-size:8px; }
+#scene4 .submission-list.density-ultra .submission-name { font-size:9px; }
+#scene4 .submission-list.density-ultra .submission-meta { display:none; }
+#scene4 .submission-list.density-ultra .submission-date strong { font-size:8px; }
+#scene4 .submission-list.density-ultra .submission-date small { font-size:6px; }
+@media (max-width:760px) { #scene4 .submission-list { grid-template-columns:1fr; grid-template-rows:repeat(8,minmax(42px,auto)); } #scene4 .submission-card { grid-template-columns:20px 24px minmax(0,1fr) auto 10px; gap:6px; } }
+
+
+/* RESPONSIVE MOBILE EXPERIENCE — desktop/TV layout remains unchanged */
+@media (max-width: 650px), (max-height: 520px) and (max-width: 900px) {
+  html, body {
+    width:100%; height:auto; min-height:100%;
+    overflow-x:hidden; overflow-y:auto;
+    -webkit-text-size-adjust:100%;
+  }
+  .dashboard {
+    width:100%; height:auto; min-height:100dvh;
+    padding:12px 11px 18px; gap:12px; overflow:visible;
+  }
+  .topbar {
+    height:auto; min-height:58px; flex-wrap:wrap; gap:8px;
+    padding:2px 1px 10px; align-items:center;
+  }
+  .brand { gap:9px; flex:1 1 100%; }
+  .brand-mark { width:40px; height:40px; flex-basis:40px; }
+  .brand-title { font-size:15px; line-height:1.15; }
+  .brand-kicker { font-size:8px; }
+  .brand-subtitle { font-size:7px; line-height:1.3; }
+  .brand-exclusive { font-size:7px; }
+  .topbar-right { width:100%; justify-content:space-between; gap:8px; }
+  .clock { font-size:16px; }
+  .kpi-strip {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px; min-height:0;
+  }
+  .kpi { min-height:76px; padding:11px 12px; border-radius:11px; }
+  .kpi-label { font-size:9px; letter-spacing:.7px; }
+  .kpi-value { font-size:25px; line-height:1.1; }
+  .kpi-meta { font-size:9px; }
+  .progress-row { flex-wrap:wrap; gap:7px; }
+  .main-layout {
+    display:flex; flex-direction:column; gap:12px;
+    min-height:0; overflow:visible;
+  }
+  .scene-panel,.constellation-panel {
+    width:100%; min-width:0; min-height:0; height:auto;
+    overflow:visible; border-radius:13px;
+  }
+  .scene-panel { padding:15px 13px 12px; }
+  .scene-top { gap:8px; }
+  .scene-title { font-size:22px; line-height:1.18; }
+  .scene-description { font-size:12px; line-height:1.5; margin-bottom:12px; }
+  .scene-content {
+    height:auto; min-height:250px; overflow:visible;
+    padding-top:10px;
+  }
+  .scene { height:auto; min-height:250px; }
+  .scene.active { display:block; }
+  .scene-footer { min-height:38px; margin-top:10px; }
+  .metric-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .metric-box { min-width:0; padding:11px; }
+  .metric-box strong { font-size:22px; }
+  .metric-box span { font-size:9px; }
+  /* Personnel Accountability: show every assigned person on mobile. The base
+     list has a 300px clipping limit intended for desktop; remove it here. */
+  #scene1 .person-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-height:none; height:auto; overflow:visible; }
+  #scene1 .person-card { min-height:62px; padding:9px 10px; }
+  #scene1 .person-name { white-space:normal; overflow-wrap:anywhere; line-height:1.25; font-size:11px; }
+  #scene1 .person-stats { font-size:9px; line-height:1.35; }
+  .rank-list,.activity-list { max-height:none; overflow:visible; gap:7px; }
+  .rank-row { grid-template-columns:minmax(75px,1fr) minmax(55px,1fr) 42px; gap:7px; }
+  .rank-name { font-size:10px; white-space:normal; line-height:1.25; }
+  .activity-item { grid-template-columns:7px minmax(0,1fr) auto; padding:10px; gap:8px; }
+  .activity-name { white-space:normal; overflow-wrap:anywhere; line-height:1.3; }
+  .constellation-panel { padding:13px; }
+  .const-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+  .const-tile { min-width:0; min-height:34px; font-size:10px; }
+  .right-panel-header { flex-wrap:wrap; gap:8px; }
+  .right-tabs { width:100%; }
+  .right-tab { flex:1; min-height:38px; font-size:10px; }
+  .calendar-layout { display:flex; flex-direction:column; overflow:visible; }
+  .calendar-side { min-height:0; }
+  .calendar-day { min-height:38px; }
+  .calendar-events { max-height:260px; overflow:auto; }
+  .profile-view { overflow:visible; }
+  .profile-fields,.profile-personnel { grid-template-columns:1fr; }
+  .profile-navigation { margin-top:14px; }
+  /* Operational Radar: let the full priority queue expand vertically on mobile.
+     Avoid the fixed-height inner scroll area that can hide lower ARBO entries. */
+  #scene3 .activity-list { max-height:none; height:auto; overflow:visible; }
+  #scene3 .section-heading { margin:11px 0 6px; font-size:8px; letter-spacing:1px; }
+  #scene3 .radar-row { grid-template-columns:23px minmax(0,1fr) auto; gap:7px; padding:8px 9px; min-height:0; align-items:center; border-radius:8px; }
+  #scene3 .radar-index { width:22px; height:22px; border-radius:6px; font-size:8px; }
+  #scene3 .radar-main { min-width:0; gap:3px; }
+  #scene3 .radar-status { grid-column:auto; justify-self:end; white-space:nowrap; max-width:none; line-height:1.2; font-size:6px; padding:4px 5px; letter-spacing:.35px; }
+  #scene3 .radar-name { white-space:normal; overflow-wrap:anywhere; font-size:10px; line-height:1.25; }
+  #scene3 .radar-detail { white-space:normal; overflow-wrap:anywhere; font-size:8px; line-height:1.2; }
+  #scene4 .activity-list { max-height:none; overflow:visible; }
+  #scene4 .activity-item { min-height:52px; }
+  .bottom-bar { flex-wrap:wrap; gap:6px; padding:8px 2px; }
+  button,.municipality-drilldown,.activity-drill { min-height:38px; }
+}
+@media (max-width:380px) {
+  .dashboard { padding-left:8px; padding-right:8px; }
+  .kpi { padding:9px; }
+  .kpi-value { font-size:22px; }
+  .scene-title { font-size:20px; }
+  .const-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #scene1 .person-list { gap:6px; }
+  #scene1 .person-card { padding:8px; min-height:60px; }
+  #scene1 .person-name { font-size:10px; }
+}
+
+
+
+/* Fixed-height profile: fit all sections without scrolling. */
+.profile-view { gap:3px; }
+.profile-toolbar { margin:4px 0 5px; }
+.profile-name { font-size:clamp(16px, 1.4vw, 21px); line-height:1.08; margin:1px 0 3px; }
+.profile-status-row { margin:0 0 3px; }
+.profile-alert { padding:6px 9px; margin:0; min-height:0; }
+.profile-section-label { margin:4px 0 2px; font-size:7px; letter-spacing:1.3px; }
+.profile-fields { gap:4px; }
+.profile-field { padding:5px 7px; min-height:0; }
+.field-label { margin-bottom:2px; font-size:6.5px; }
+.field-value { font-size:8.5px; line-height:1.2; }
+.profile-personnel { gap:4px; }
+.personnel-chip { padding:5px 7px; }
+.profile-navigation { padding-top:4px; margin-top:auto; gap:5px; }
+.nav-btn { padding:6px 6px; font-size:8px; }
+
+
+/* EXECUTIVE ARBO DOSSIER — fixed panel, no internal scrolling */
+.dossier-view {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(5px,.8vh,9px);
+  min-height:0;
+  overflow:hidden;
+  padding:2px 1px 1px;
+}
+.dossier-topline {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:20px;
+}
+.dossier-kicker {
+  color:#d9e8f4;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.45px;
+}
+.dossier-kicker span { color:var(--cyan); padding:0 3px; }
+.dossier-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+}
+.dossier-heading-main { min-width:0; flex:1; }
+.dossier-view .profile-name {
+  color:#f2f7fc;
+  font-size:clamp(17px,1.65vw,24px);
+  font-weight:850;
+  line-height:1.12;
+  letter-spacing:-.35px;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.dossier-subline {
+  margin-top:5px;
+  color:#8ea8bd;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.dossier-view .status-badge {
+  flex:0 0 auto;
+  padding:6px 10px;
+  font-size:8px;
+  letter-spacing:.8px;
+}
+.dossier-view .profile-alert {
+  flex:0 0 auto;
+  margin:0;
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:9px;
+  line-height:1.25;
+}
+.dossier-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-areas:
+    "identity team"
+    "timeline timeline"
+    "followup followup";
+  gap:7px;
+  min-height:0;
+}
+.dossier-card {
+  min-width:0;
+  border:1px solid rgba(113,157,194,.16);
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(20,43,65,.78),rgba(12,30,48,.82));
+  padding:9px 10px;
+}
+.dossier-identity { grid-area:identity; }
+.dossier-team { grid-area:team; }
+.dossier-timeline { grid-area:timeline; }
+.dossier-followup { grid-area:followup; }
+.dossier-label {
+  color:var(--cyan);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.35px;
+  margin-bottom:8px;
+}
+.dossier-pair {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.dossier-pair > div, .dossier-single {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.dossier-single { margin-top:9px; }
+.dossier-card .field-label {
+  color:#89a2b8;
+  font-size:7px;
+  letter-spacing:.75px;
+  margin:0;
+}
+.dossier-card .field-value {
+  color:#edf5fb;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.timeline-track {
+  display:grid;
+  grid-template-columns:1fr 34px 1fr;
+  align-items:center;
+  gap:7px;
+}
+.timeline-step {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border:1px solid rgba(53,214,154,.18);
+  border-radius:8px;
+  background:rgba(53,214,154,.055);
+}
+.timeline-step > div { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.timeline-marker {
+  flex:0 0 auto;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  box-shadow:0 0 0 4px rgba(53,214,154,.10);
+}
+.start-marker { background:#4fc8d9; box-shadow:0 0 0 4px rgba(79,200,217,.10); }
+.submitted-marker { background:#42d69b; }
+.timeline-connector {
+  height:1px;
+  background:linear-gradient(90deg,#4fc8d9,#42d69b);
+  opacity:.75;
+}
+.dossier-followup-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.dossier-followup-top .dossier-label { margin-bottom:7px; }
+.dossier-followup .dossier-pair { align-items:start; }
+.dossier-footer {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:7px;
+  margin-top:auto;
+  padding-top:2px;
+}
+.dossier-footer .nav-btn,
+.dossier-footer .back-btn {
+  min-width:0;
+  white-space:nowrap;
+  text-align:center;
+  padding:8px 9px;
+  font-size:8px;
+}
+.dossier-footer .back-btn { background:rgba(50,213,237,.10); }
+@media(max-width:650px) {
+  .dossier-view { gap:7px; overflow:visible; }
+  .dossier-grid { grid-template-columns:1fr; grid-template-areas:"identity" "team" "timeline" "followup"; }
+  .dossier-view .profile-name { font-size:19px; }
+  .dossier-footer { grid-template-columns:1fr 1fr; }
+  .dossier-footer .back-btn { grid-column:1/-1; grid-row:1; }
+  .dossier-footer .nav-btn { grid-row:2; }
+}
+
+
+/* Long remarks: compact preview in the dossier, complete text in a focused modal. */
+.remarks-cell { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.remarks-preview {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  overflow:hidden;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-height:3.75em;
+}
+.remarks-expand {
+  border:0;
+  padding:2px 0 0;
+  background:transparent;
+  color:var(--cyan);
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.7px;
+  cursor:pointer;
+}
+.remarks-expand:hover { color:#b4f5ff; text-decoration:underline; }
+.remarks-expand[hidden] { display:none !important; }
+.remarks-modal {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.remarks-modal.open { display:flex; }
+.remarks-modal-backdrop {
+  position:absolute;
+  inset:0;
+  background:rgba(2,9,17,.78);
+  backdrop-filter:blur(5px);
+}
+.remarks-modal-card {
+  position:relative;
+  z-index:1;
+  width:min(560px,100%);
+  max-height:min(78vh,620px);
+  display:flex;
+  flex-direction:column;
+  border:1px solid rgba(65,202,226,.32);
+  border-radius:15px;
+  background:linear-gradient(155deg,#132b40,#0b1c2d 72%);
+  box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.025) inset;
+  overflow:hidden;
+}
+.remarks-modal-header {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 20px 14px;
+  border-bottom:1px solid rgba(133,174,202,.14);
+}
+.remarks-modal-kicker {
+  color:var(--cyan);
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:1.5px;
+  margin-bottom:6px;
+}
+.remarks-modal-title { color:#f0f6fb; font-size:16px; font-weight:850; }
+.remarks-modal-close {
+  width:30px;
+  height:30px;
+  border:1px solid rgba(137,177,202,.22);
+  border-radius:8px;
+  background:rgba(255,255,255,.04);
+  color:#dceaf4;
+  font-size:21px;
+  line-height:1;
+  cursor:pointer;
+}
+.remarks-modal-body {
+  padding:18px 20px;
+  color:#e5eff7;
+  font-size:13px;
+  line-height:1.65;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.remarks-modal-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 20px;
+  border-top:1px solid rgba(133,174,202,.14);
+  color:#819bb0;
+  font-size:8px;
+  letter-spacing:.4px;
+}
+.remarks-modal-done {
+  border:1px solid rgba(65,202,226,.32);
+  border-radius:7px;
+  padding:7px 12px;
+  background:rgba(50,213,237,.10);
+  color:var(--cyan);
+  font-size:8px;
+  font-weight:850;
+  cursor:pointer;
+}
+@media(max-width:650px) {
+  .remarks-modal { padding:12px; }
+  .remarks-modal-header,.remarks-modal-body { padding-left:15px; padding-right:15px; }
+}
+
+
+/* FOLLOW-UP INTELLIGENCE — transparent, conservative remark cues */
+.followup-summary {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0 13px;
+}
+.followup-stat {
+  min-width:0;
+  padding:10px 11px;
+  border:1px solid rgba(125,170,210,.15);
+  border-radius:9px;
+  background:linear-gradient(135deg,rgba(20,46,69,.9),rgba(12,30,48,.82));
+}
+.followup-stat strong { display:block; font-size:23px; line-height:1.05; margin-bottom:5px; }
+.followup-stat span { display:block; color:var(--muted); font-size:7px; font-weight:800; letter-spacing:.7px; line-height:1.25; }
+.followup-list { display:flex; flex-direction:column; gap:6px; max-height:calc(100% - 145px); overflow-y:auto; padding:1px 4px 2px 1px; scrollbar-width:thin; scrollbar-color:#35516a transparent; }
+.followup-row {
+  display:grid; grid-template-columns:27px minmax(0,1fr) auto; align-items:center; gap:8px;
+  width:100%; min-width:0; padding:8px 10px; border:1px solid rgba(125,170,210,.13);
+  border-radius:8px; background:rgba(17,39,59,.72); color:inherit; text-align:left;
+}
+.followup-row:hover,.followup-row:focus-visible { border-color:rgba(50,213,237,.55); background:rgba(22,52,73,.92); outline:none; }
+.followup-number { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; background:rgba(130,158,185,.1); color:#a9bed0; font-size:9px; font-weight:850; }
+.followup-main { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.followup-name { color:#edf5fc; font-size:10px; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+.followup-remark { color:#9db1c4; font-size:8px; line-height:1.35; overflow-wrap:anywhere; }
+.followup-tag { justify-self:end; max-width:130px; padding:5px 7px; border:1px solid currentColor; border-radius:20px; font-size:7px; font-weight:850; letter-spacing:.45px; text-align:center; }
+.followup-tag.reschedule { color:#c9adff; background:rgba(180,140,255,.08); }
+.followup-tag.validation { color:#f5d98d; background:rgba(245,196,81,.08); }
+.followup-tag.compliance { color:#ffb36b; background:rgba(255,173,72,.08); }
+.followup-tag.documents { color:#7fe2ed; background:rgba(50,213,237,.08); }
+.followup-tag.coordinate { color:#91e8c4; background:rgba(53,214,154,.08); }
+.followup-tag.review { color:#b7c6d5; background:rgba(113,133,155,.08); }
+.followup-footnote { margin-top:8px; padding-top:7px; border-top:1px solid var(--line); color:#7189a1; font-size:7px; line-height:1.4; }
+@media(max-width:760px) {
+  .followup-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:8px 0 10px; }
+  .followup-stat { padding:8px; }
+  .followup-stat strong { font-size:19px; }
+  .followup-list { max-height:none; overflow:visible; }
+  .followup-row { grid-template-columns:23px minmax(0,1fr) auto; gap:6px; padding:7px; }
+  .followup-number { width:22px; height:22px; }
+  .followup-tag { max-width:100px; font-size:6px; padding:4px 5px; }
+}
+
+
+/* =========================================================
+   PREMIUM VISUAL PASS — restrained institutional command UI
+   Presentation-only overrides; data and interaction logic
+   remain unchanged.
+   ========================================================= */
+:root {
+  --bg:#060f1b;
+  --panel:#0b1929;
+  --line:rgba(139,174,205,.16);
+  --cyan:#46d9ed;
+  --gold:#e9bd62;
+  --green:#48d6a0;
+  --orange:#f3a85a;
+  --red:#fa6975;
+  --white:#edf4fb;
+  --muted:#91a6bb;
+}
+html,body {
+  background:
+    radial-gradient(ellipse at 8% -8%,rgba(38,143,169,.15),transparent 31%),
+    radial-gradient(ellipse at 96% 104%,rgba(38,94,142,.13),transparent 35%),
+    linear-gradient(145deg,#060f1b 0%,#081522 48%,#07111e 100%);
+  letter-spacing:.01em;
+}
+.dashboard { padding:16px 20px 14px; gap:12px; }
+.topbar {
+  height:70px; min-height:70px;
+  border-bottom-color:rgba(126,166,198,.19);
+  position:relative;
+}
+.topbar::after {
+  content:""; position:absolute; left:0; bottom:-1px; width:118px; height:1px;
+  background:linear-gradient(90deg,var(--cyan),rgba(70,217,237,0));
+}
+.brand { gap:14px; }
+.brand-mark {
+  width:50px; height:50px; flex-basis:50px; border-radius:14px;
+  border-color:rgba(70,217,237,.42);
+  color:#dffaff;
+  background:linear-gradient(145deg,rgba(70,217,237,.2),rgba(12,31,49,.92) 70%);
+  box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.09);
+  font-size:17px; letter-spacing:-.6px;
+}
+.brand-kicker { color:#d9b96d; font-size:8px; letter-spacing:2.1px; }
+.brand-title { font-size:21px; letter-spacing:.75px; }
+.brand-subtitle { color:#8299af; font-size:8px; letter-spacing:1.8px; }
+.brand-exclusive {
+  border-color:rgba(233,189,98,.34); color:#d9b96d;
+  background:rgba(233,189,98,.055); border-radius:5px;
+}
+.live-indicator { font-size:9px; letter-spacing:1.15px; color:#7ce2b8; }
+.live-dot { box-shadow:0 0 0 4px rgba(72,214,160,.08),0 0 12px rgba(72,214,160,.45); }
+.clock { font-size:19px; letter-spacing:.7px; }
+.clock-date { color:#8198ad; font-size:9px; }
+
+.kpi-strip { gap:11px; min-height:82px; }
+.kpi {
+  position:relative; padding:12px 15px 11px 16px;
+  border-color:rgba(137,172,203,.15); border-radius:11px;
+  background:linear-gradient(145deg,rgba(17,39,59,.96),rgba(9,24,40,.98));
+  box-shadow:0 5px 18px rgba(0,0,0,.11),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.kpi::before {
+  content:""; position:absolute; left:0; top:12px; bottom:12px; width:2px;
+  border-radius:0 3px 3px 0; background:rgba(70,217,237,.55);
+}
+.kpi:nth-child(2)::before { background:rgba(72,214,160,.7); }
+.kpi:nth-child(4)::before { background:rgba(233,189,98,.7); }
+.kpi:hover,.kpi:focus-visible {
+  border-color:rgba(70,217,237,.5); transform:translateY(-1px);
+  box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 0 1px rgba(70,217,237,.09);
+}
+.kpi-label { font-size:8px; letter-spacing:1.35px; color:#91a7bb; }
+.kpi-value { font-size:29px; letter-spacing:-.8px; margin-top:4px; }
+.kpi-note { color:#8298ad; font-size:8px; letter-spacing:.1px; }
+
+.target-area { min-height:34px; gap:15px; }
+.target-label { color:#9aafc2; font-size:9px; letter-spacing:1.05px; font-weight:750; }
+.progress-track {
+  height:6px; background:rgba(114,145,173,.17);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+.progress-fill { background:linear-gradient(90deg,#168da8,#46d9ed 78%,#a4f0f5); }
+.progress-value { color:#71e2f0; font-size:11px; letter-spacing:.3px; }
+
+.scene-panel,.constellation-panel {
+  border-color:rgba(133,169,200,.16); border-radius:14px;
+  background:
+    linear-gradient(145deg,rgba(14,31,49,.98),rgba(8,21,36,.985));
+  box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.scene-panel { padding:20px 22px 15px; }
+.scene-top { min-height:27px; }
+.eyebrow { color:#70dcea; font-size:8px; letter-spacing:2.2px; }
+.scene-counter {
+  padding:4px 8px; border:1px solid rgba(130,165,194,.16);
+  border-radius:5px; background:rgba(255,255,255,.025);
+  color:#8ea5ba; font-size:8px; font-variant-numeric:tabular-nums;
+}
+.scene-title { color:#f0f6fc; font-size:clamp(22px,2.25vw,32px); letter-spacing:-.55px; }
+.scene-description { color:#91a7bb; font-size:10px; line-height:1.55; }
+.big-number { letter-spacing:-2.5px; }
+.big-caption { color:#8ea4b9; font-size:9px; letter-spacing:1.2px; }
+.metric-box,.person-card,.activity-item,.followup-row,.followup-stat {
+  border-color:rgba(133,169,200,.13);
+  background:linear-gradient(145deg,rgba(22,45,66,.68),rgba(13,32,50,.65));
+}
+.metric-box { border-radius:10px; }
+.metric-box strong { letter-spacing:-.4px; }
+.metric-box span { color:#91a7bb; }
+.section-heading {
+  color:#dce8f2; font-size:10px; letter-spacing:1.05px;
+  text-transform:uppercase;
+}
+.person-card { border-radius:9px; }
+.person-card:hover,.person-card:focus-visible {
+  border-color:rgba(70,217,237,.42);
+  background:linear-gradient(145deg,rgba(24,55,76,.9),rgba(15,38,57,.9));
+}
+.person-name { color:#e8f1f8; }
+.person-stats { color:#91a7bb; }
+.mini-track,.rank-track { background:rgba(129,157,181,.18); }
+.rank-row { color:#d9e6f0; }
+.rank-fill { background:linear-gradient(90deg,#197f9a,#46d9ed); }
+.rank-value { color:#7ce2ef; }
+.activity-item { border-radius:8px; }
+.activity-name { color:#e4edf5; }
+.activity-date { color:#91a7bb; }
+.scene-footer { border-top-color:rgba(133,169,200,.14); }
+.scene-dot { background:#344b61; transition:width .2s,background .2s,box-shadow .2s; }
+.scene-dot.active { background:#55d9eb; box-shadow:0 0 10px rgba(70,217,237,.3); }
+.small-btn {
+  border-color:rgba(133,169,200,.18); border-radius:7px;
+  background:rgba(20,43,63,.72); color:#b7c9d9;
+  transition:border-color .18s,color .18s,background .18s;
+}
+.small-btn:hover,.small-btn:focus-visible {
+  border-color:rgba(70,217,237,.5); color:#70e2ef;
+  background:rgba(33,69,89,.65); outline:none;
+}
+
+.constellation-panel { padding:16px; }
+.const-title { color:#e8f1f8; font-size:11px; letter-spacing:1.25px; }
+.const-count { color:#8fa6bb; font-variant-numeric:tabular-nums; }
+.priority-box {
+  border-radius:8px; background:rgba(255,255,255,.022);
+  border-color:rgba(133,169,200,.13); padding:8px 5px;
+}
+.priority-number { font-size:19px; }
+.priority-label { color:#8fa5b9; font-size:6.5px; letter-spacing:.55px; }
+.legend { gap:8px 11px; }
+.legend-item { color:#91a7bb; font-size:7.5px; }
+.const-grid { gap:5px; }
+.const-tile {
+  border-radius:7px; font-size:9px; font-weight:850;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.const-tile:hover {
+  transform:scale(1.055); box-shadow:0 0 0 1px rgba(70,217,237,.25),0 5px 14px rgba(0,0,0,.2);
+}
+.const-foot { border-top-color:rgba(133,169,200,.14); color:#8ea5ba; }
+
+.right-view-tabs {
+  border-color:rgba(133,169,200,.14); border-radius:10px;
+  background:rgba(3,13,24,.42);
+}
+.right-tab { color:#91a7bb; border-radius:7px; }
+.right-tab.active {
+  color:#72dfed; border-color:rgba(70,217,237,.24);
+  background:linear-gradient(135deg,rgba(70,217,237,.12),rgba(70,217,237,.035));
+}
+.tab-count { color:#77e0ed; background:rgba(70,217,237,.1); }
+
+.followup-stat {
+  border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.followup-stat strong { letter-spacing:-.6px; }
+.followup-stat span { color:#8fa6ba; }
+.followup-row {
+  border-radius:9px; transition:border-color .16s,background .16s,transform .16s;
+}
+.followup-row:hover,.followup-row:focus-visible {
+  border-color:rgba(70,217,237,.42); transform:translateX(1px);
+}
+.followup-name { color:#edf4fa; }
+.followup-remark { color:#9aafc1; }
+.followup-footnote { color:#8299ad; }
+
+@media(max-width:760px) {
+  .dashboard { padding:10px 10px 12px; gap:9px; }
+  .topbar { height:auto; min-height:60px; padding-bottom:8px; }
+  .brand { gap:9px; }
+  .brand-mark { width:39px; height:39px; flex-basis:39px; border-radius:11px; font-size:14px; }
+  .brand-kicker { font-size:6px; letter-spacing:1.15px; }
+  .brand-title { font-size:16px; letter-spacing:.3px; }
+  .brand-subtitle { font-size:6px; letter-spacing:1.1px; }
+  .brand-exclusive { font-size:5px; margin-left:3px; padding:2px 4px; }
+  .top-right { gap:8px; }
+  .live-indicator { font-size:7px; gap:5px; letter-spacing:.5px; }
+  .clock { font-size:15px; }
+  .clock-date { font-size:7px; }
+  .kpi-strip { gap:6px; min-height:70px; }
+  .kpi { padding:9px 8px 8px 10px; border-radius:9px; }
+  .kpi-value { font-size:23px; }
+  .kpi-label { font-size:7px; letter-spacing:.8px; }
+  .kpi-note { font-size:7px; }
+  .scene-panel { padding:15px 13px 12px; }
+  .constellation-panel { padding:12px; }
+}
+@media(min-width:761px) and (max-height:760px) {
+  .dashboard { padding-top:10px; padding-bottom:9px; gap:8px; }
+  .topbar { height:59px; min-height:59px; }
+  .kpi-strip { min-height:72px; }
+  .scene-panel { padding-top:15px; }
+  .constellation-panel { padding-top:12px; }
+}
+
+
+/* =========================================================
+   EXECUTIVE EDITION — final responsive polish
+   Targeted layout and legibility refinements only.
+   ========================================================= */
+@media (max-width:650px) {
+  /* Compact header without hiding the live clock or identity. */
+  .dashboard { padding:10px 10px 15px; gap:10px; }
+  .topbar { min-height:0; gap:6px; padding:1px 1px 8px; }
+  .brand { gap:9px; flex:1 1 100%; }
+  .brand-mark { width:38px; height:38px; flex-basis:38px; border-radius:11px; }
+  .brand-kicker { font-size:7px; letter-spacing:1.05px; line-height:1.25; }
+  .brand-title { font-size:15px; line-height:1.12; }
+  .brand-subtitle { font-size:6.5px; letter-spacing:1.15px; }
+  .brand-exclusive { font-size:6px; letter-spacing:.55px; padding:2px 4px; }
+  /* Actual markup uses .top-right, not .topbar-right. */
+  .top-right { width:100%; justify-content:space-between; gap:10px; padding:0 1px 1px; }
+  .live-indicator { font-size:8px; letter-spacing:.65px; }
+  .clock { font-size:16px; line-height:1.15; }
+  .clock-date { font-size:8px; }
+
+  /* Four KPIs remain two-by-two, but take less vertical space. */
+  .kpi-strip { gap:7px; }
+  .kpi { min-height:69px; padding:9px 10px 8px 12px; border-radius:10px; }
+  .kpi::before { top:10px; bottom:10px; }
+  .kpi-label { font-size:8px; letter-spacing:.7px; }
+  .kpi-value { font-size:24px; margin-top:3px; }
+  .kpi-note { font-size:7.5px; margin-top:2px; line-height:1.25; }
+  .target-area { min-height:30px; gap:8px; }
+  .target-label { font-size:8px; letter-spacing:.65px; }
+  .progress-track { height:6px; }
+  .progress-value { font-size:10px; }
+
+  /* Personnel cards use consistent rhythm and less uneven wrapping. */
+  #scene1 .person-list { align-items:stretch; grid-auto-rows:1fr; gap:7px; }
+  #scene1 .person-card {
+    min-height:78px; height:100%; padding:10px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  #scene1 .person-name { min-height:2.4em; font-size:11px; line-height:1.2; }
+  #scene1 .person-stats { font-size:8.5px; line-height:1.3; margin:5px 0; }
+  #scene1 .person-card .mini-track { margin-top:auto; }
+
+  /* Submission cards: full ARBO names, stable date alignment, clean tap target. */
+  #scene4 .metric-row { gap:7px; margin-top:9px; }
+  #scene4 .metric-box { min-height:67px; padding:10px 10px 9px; border-radius:10px; }
+  #scene4 .metric-box strong { font-size:24px; margin-bottom:4px; }
+  #scene4 .metric-box span { font-size:8px; line-height:1.25; letter-spacing:.45px; }
+  #scene4 .submission-heading-row { margin:14px 0 8px; gap:7px; }
+  #scene4 .submission-heading-row .section-heading { font-size:9px; letter-spacing:.8px; }
+  #scene4 .submission-count { font-size:7px; letter-spacing:.55px; text-align:right; }
+  #scene4 .submission-list,
+  #scene4 .submission-list.density-dense,
+  #scene4 .submission-list.density-ultra {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    grid-auto-rows:auto;
+    gap:7px;
+    overflow:visible;
+  }
+  #scene4 .submission-card,
+  #scene4 .submission-list.density-dense .submission-card,
+  #scene4 .submission-list.density-ultra .submission-card {
+    grid-template-columns:20px 25px minmax(0,1fr) auto;
+    gap:8px; min-height:66px; padding:9px 10px;
+    align-items:center; border-radius:10px;
+  }
+  #scene4 .submission-copy { gap:4px; }
+  #scene4 .submission-name {
+    white-space:normal; overflow:visible; text-overflow:clip;
+    overflow-wrap:anywhere; font-size:11px; line-height:1.25;
+  }
+  #scene4 .submission-meta { font-size:8px; line-height:1.25; }
+  #scene4 .submission-date { align-self:start; padding-top:2px; gap:3px; }
+  #scene4 .submission-date strong { font-size:9px; }
+  #scene4 .submission-date small { font-size:6px; letter-spacing:.7px; }
+  #scene4 .submission-arrow { display:none; }
+
+  /* Constellation: preserve seven columns and clearly identify the active record. */
+  .constellation-panel { padding:12px 11px; }
+  .const-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+  .const-tile { min-height:36px; border-width:1.5px; border-radius:7px; font-size:10px; }
+  .const-tile.selected {
+    position:relative; z-index:2;
+    border:2px solid #e9faff !important;
+    color:#f5fdff !important;
+    background:linear-gradient(145deg,rgba(42,177,198,.34),rgba(18,70,91,.9)) !important;
+    box-shadow:0 0 0 2px rgba(70,217,237,.22),0 0 15px rgba(70,217,237,.32);
+  }
+  .const-tile:focus-visible { outline:2px solid #eafcff; outline-offset:2px; }
+
+  /* Make the current scene easy to identify and controls easier to tap. */
+  .scene-footer { min-height:42px; gap:10px; padding-top:9px; }
+  .scene-dots { gap:7px; min-height:26px; }
+  .scene-dot { width:7px; height:7px; }
+  .scene-dot.active { width:24px; height:8px; box-shadow:0 0 0 3px rgba(70,217,237,.1),0 0 12px rgba(70,217,237,.38); }
+  .control-group { gap:6px; }
+  .small-btn { min-height:38px; padding:7px 10px; font-size:9px; }
+}
+
+@media (max-width:380px) {
+  .dashboard { padding-left:8px; padding-right:8px; }
+  .brand-kicker { font-size:6.5px; letter-spacing:.8px; }
+  .brand-title { font-size:14px; }
+  .brand-exclusive { font-size:5px; }
+  .kpi { min-height:66px; padding:8px 8px 7px 10px; }
+  .kpi-value { font-size:22px; }
+  #scene4 .submission-card,
+  #scene4 .submission-list.density-dense .submission-card,
+  #scene4 .submission-list.density-ultra .submission-card {
+    grid-template-columns:17px 23px minmax(0,1fr) auto;
+    gap:6px; padding:8px;
+  }
+  #scene4 .submission-name { font-size:10px; }
+  #scene4 .submission-date strong { font-size:8px; }
+  .const-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .const-tile { min-height:32px; font-size:9px; }
+}
+
+
+/* =========================================================
+   FINAL TUNING — mobile metric hierarchy and personnel rhythm
+   ========================================================= */
+@media (max-width:650px) {
+  /* Submission Activity: two primary figures plus one compact,
+     full-width status strip instead of an orphaned third card. */
+  #scene4 .metric-row {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    gap:7px;
+  }
+  #scene4 .metric-row > .metric-box {
+    min-width:0;
+    min-height:68px;
+  }
+  #scene4 .metric-row > .metric-box:nth-child(3) {
+    grid-column:1 / -1;
+    min-height:43px;
+    padding:8px 12px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    gap:11px;
+    text-align:left;
+    border-color:rgba(233,189,98,.2);
+    background:linear-gradient(100deg,rgba(31,49,62,.92),rgba(13,31,49,.88));
+  }
+  #scene4 .metric-row > .metric-box:nth-child(3)::after {
+    left:auto; right:12px; top:50%; bottom:auto;
+    width:42px; height:2px; transform:translateY(-50%);
+    background:linear-gradient(90deg,rgba(233,189,98,.7),transparent);
+  }
+  #scene4 .metric-row > .metric-box:nth-child(3) strong {
+    flex:0 0 auto;
+    margin:0;
+    font-size:21px;
+    line-height:1;
+  }
+  #scene4 .metric-row > .metric-box:nth-child(3) span {
+    font-size:8px;
+    letter-spacing:.75px;
+    line-height:1.25;
+  }
+
+  /* Personnel cards: align names, stats, bars and action labels
+     across each row, even when names wrap differently. */
+  #scene1 .person-card {
+    min-height:116px;
+    height:100%;
+    display:grid;
+    grid-template-rows:minmax(2.5em,auto) minmax(2.6em,auto) 6px minmax(1.2em,auto);
+    align-content:stretch;
+    justify-content:stretch;
+    gap:5px;
+  }
+  #scene1 .person-name {
+    min-height:0;
+    align-self:start;
+    display:block;
+    overflow-wrap:anywhere;
+  }
+  #scene1 .person-card .person-stats {
+    margin:0;
+    min-height:0;
+    align-self:center;
+  }
+  #scene1 .person-card .mini-track {
+    align-self:center;
+    width:100%;
+    margin:0;
+  }
+  #scene1 .person-card .person-stats:last-child {
+    align-self:end;
+    min-height:1.2em;
+    margin:0 !important;
+    white-space:nowrap;
+    font-size:8px;
+    letter-spacing:.1px;
+  }
+}
+
+@media (max-width:380px) {
+  #scene4 .metric-row > .metric-box:nth-child(3) {
+    min-height:40px;
+    padding:7px 9px;
+    gap:9px;
+  }
+  #scene1 .person-card {
+    min-height:112px;
+    padding:8px;
+    grid-template-rows:minmax(2.5em,auto) minmax(2.6em,auto) 5px minmax(1.2em,auto);
+    gap:4px;
+  }
+  #scene1 .person-card .person-stats:last-child { font-size:7px; }
+}
+
+
+/* =========================================================
+   TABLET LANDSCAPE FIX — ARBO dossier content / footer separation
+   Keeps the navigation controls in a dedicated, non-overlapping
+   footer while allowing dossier content to scroll independently.
+   ========================================================= */
+@media (min-width:651px) and (max-height:950px) and (orientation:landscape) {
+  .dossier-view {
+    gap:5px;
+    min-height:0;
+    overflow:hidden;
+  }
+
+  /* The content area owns any excess height; it cannot push
+     underneath the navigation controls. */
+  .dossier-view .dossier-grid {
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    align-content:start;
+    grid-template-rows:auto auto auto;
+    gap:6px;
+    padding:1px 3px 8px 1px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(70,217,237,.35) rgba(255,255,255,.035);
+  }
+  .dossier-view .dossier-grid::-webkit-scrollbar { width:5px; }
+  .dossier-view .dossier-grid::-webkit-scrollbar-track {
+    background:rgba(255,255,255,.035);
+    border-radius:8px;
+  }
+  .dossier-view .dossier-grid::-webkit-scrollbar-thumb {
+    background:rgba(70,217,237,.32);
+    border-radius:8px;
+  }
+
+  .dossier-view .dossier-card {
+    min-width:0;
+    padding:8px 9px;
+  }
+  .dossier-view .dossier-label { margin-bottom:6px; }
+  .dossier-view .dossier-single { margin-top:7px; }
+  .dossier-view .dossier-pair { gap:8px; }
+  .dossier-view .dossier-card .field-value {
+    font-size:9px;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  .dossier-view .timeline-step {
+    min-height:45px;
+    padding:7px 8px;
+  }
+  .dossier-view .dossier-followup {
+    min-height:76px;
+  }
+  .dossier-view .remarks-cell { min-width:0; }
+  .dossier-view .remarks-preview {
+    max-height:3.75em;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+  }
+
+  /* Dedicated footer: always visible and never covered by content. */
+  .dossier-view .dossier-footer {
+    flex:0 0 auto;
+    position:relative;
+    z-index:3;
+    margin-top:0;
+    padding:6px 0 1px;
+    gap:6px;
+    background:linear-gradient(180deg,rgba(9,24,40,.94),rgba(9,24,40,1));
+    border-top:1px solid rgba(133,169,200,.14);
+  }
+  .dossier-view .dossier-footer .nav-btn,
+  .dossier-view .dossier-footer .back-btn {
+    min-height:34px;
+    padding:7px 6px;
+    font-size:7.5px;
+    line-height:1.15;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
+
+@media (min-width:651px) and (max-height:720px) and (orientation:landscape) {
+  .dossier-view .dossier-topline { min-height:16px; }
+  .dossier-view .dossier-kicker { font-size:8px; }
+  .dossier-view .dossier-view .profile-name { font-size:17px; }
+  .dossier-view .profile-alert { padding:5px 8px; font-size:8px; }
+  .dossier-view .dossier-card { padding:6px 8px; }
+  .dossier-view .dossier-footer .nav-btn,
+  .dossier-view .dossier-footer .back-btn { min-height:31px; }
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT — single-column monitoring layout
+   Triggered only for mid-size portrait viewports. Landscape
+   tablets and wide desktop retain the two-panel command center.
+   ========================================================= */
+@media (min-width:651px) and (max-width:1100px) and (orientation:portrait) {
+  html, body {
+    width:100%;
+    height:auto;
+    min-height:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+  .dashboard {
+    width:100%;
+    height:auto;
+    min-height:100dvh;
+    padding:16px 16px 22px;
+    gap:13px;
+    overflow:visible;
+  }
+  .topbar {
+    height:auto;
+    min-height:62px;
+    flex-wrap:wrap;
+    gap:8px;
+    padding-bottom:10px;
+  }
+  .top-right {
+    width:100%;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .kpi-strip {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    min-height:0;
+  }
+  .kpi {
+    min-width:0;
+    min-height:78px;
+    padding:11px 13px 10px 15px;
+  }
+  .kpi-value { font-size:27px; }
+  .target-area { min-height:34px; }
+
+  /* One full-width intelligence panel followed by the constellation. */
+  .main-layout {
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    min-height:0;
+    height:auto;
+    overflow:visible;
+  }
+  .scene-panel,
+  .constellation-panel {
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    overflow:visible;
+    border-radius:14px;
+  }
+  .scene-panel { padding:18px 17px 14px; }
+  .scene-top { gap:10px; }
+  .scene-title { font-size:clamp(23px,3vw,30px); line-height:1.18; }
+  .scene-description { font-size:12px; line-height:1.5; margin-bottom:12px; }
+  .scene-content {
+    height:auto;
+    min-height:260px;
+    overflow:visible;
+    padding-top:10px;
+  }
+  .scene {
+    height:auto;
+    min-height:260px;
+  }
+  .scene.active { display:block; }
+  .scene-footer {
+    min-height:42px;
+    margin-top:12px;
+    padding-top:9px;
+  }
+
+  /* Radar rows use the available width; names get room to breathe. */
+  #scene3 .radar-row {
+    grid-template-columns:30px minmax(0,1fr) auto;
+    gap:10px;
+    min-height:58px;
+    padding:9px 11px;
+  }
+  #scene3 .radar-name {
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:12px;
+    line-height:1.3;
+  }
+  #scene3 .radar-meta { font-size:9px; }
+  #scene3 .radar-status { font-size:8px; }
+
+  /* Seven-column constellation: avoid the narrow, tall nine-column tiles. */
+  .constellation-panel { padding:16px; }
+  .const-grid {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:7px;
+  }
+  .const-tile {
+    min-width:0;
+    min-height:48px;
+    border-radius:8px;
+    font-size:12px;
+  }
+  .priority-strip,
+  .priority-summary { min-width:0; }
+  .legend { flex-wrap:wrap; gap:8px 13px; }
+  .const-foot { gap:8px; flex-wrap:wrap; }
+
+  /* Dossier/profile content remains readable in portrait. */
+  .dossier-view,
+  .profile-view {
+    min-height:0;
+    height:auto;
+    overflow:visible;
+  }
+  .dossier-view .dossier-grid {
+    min-height:0;
+    overflow:visible;
+  }
+  .dossier-view .dossier-footer {
+    position:relative;
+    flex:0 0 auto;
+    z-index:2;
+    margin-top:8px;
+    padding-top:8px;
+    background:linear-gradient(180deg,rgba(9,24,40,.94),rgba(9,24,40,1));
+    border-top:1px solid rgba(133,169,200,.14);
+  }
+}
+
+@media (min-width:651px) and (max-width:820px) and (orientation:portrait) {
+  .dashboard { padding:12px 11px 18px; gap:10px; }
+  .kpi { min-height:70px; padding:9px 10px 8px 12px; }
+  .kpi-value { font-size:24px; }
+  .scene-panel { padding:15px 13px 12px; }
+  .constellation-panel { padding:12px 11px; }
+  .const-grid { gap:5px; }
+  .const-tile { min-height:40px; font-size:10px; }
+}
+
 </style>
+
+<meta name="theme-color" content="#07111f">
+<meta name="application-name" content="IT-eASy 2026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="DAR PBD Davao City PILE Monitoring Command Center">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
 </head>
+
 <body>
-<main>
-<div class="logo">DAR</div>
-<div class="kicker">DEPARTMENT OF AGRARIAN REFORM · PBD DAVAO CITY</div>
-<h1>IT-eASy 2026</h1>
-<p class="subtitle">PILE Monitoring · Android App</p>
+<div class="dashboard">
 
-<button id="installBtn" type="button" hidden>INSTALL IT-eASy 2026</button>
-<a class="button" id="dashboardBtn" href="https://script.google.com/macros/s/AKfycbwAuTjhTwsfSKW2TWa1MFpeuUnu2JDCOZTphEJd40jXenX9fh_UCVN-dzI5NQYw8e6s-Q/exec" rel="noopener">OPEN LIVE DASHBOARD</a>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">DAR</div>
+    <div>
+      <div class="brand-kicker">DEPARTMENT OF AGRARIAN REFORM · PBD DAVAO CITY</div>
+      <div class="brand-title">IT-eASy 2026 <span class="brand-exclusive">EXCLUSIVE TO PBD DAVAO CITY</span></div>
+      <div class="brand-subtitle">PILE MONITORING COMMAND CENTER</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="live-indicator"><span class="live-dot" id="connectionLiveDot"></span><span id="connectionLiveText">LIVE MONITORING</span></div>
+    <div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="clock-date" id="clockDate">Loading date...</div>
+    </div>
+  </div>
+</header>
 
-<div class="status" id="installStatus" aria-live="polite">
-<strong>Install on Android:</strong> If the install button appears, tap it and confirm. You can then launch IT-eASy from your home screen.
-</div>
-
-<section class="instructions" id="manualHelp">
-<strong>Don't see the install button?</strong>
-<ol>
-<li>Open this page in <strong>Google Chrome</strong> (not Facebook's in-app browser).</li>
-<li>Tap Chrome's <strong>⋮</strong> menu.</li>
-<li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-<li>Confirm the installation.</li>
-</ol>
+<section class="kpi-strip" aria-label="Interactive ARBO status summary">
+  <button type="button" class="kpi" onclick="applyKpiFilter('all')" title="Show all 73 ARBO records in the constellation"><div class="kpi-label">Total ARBOs</div><div class="kpi-value cyan" id="totalArbos">73</div><div class="kpi-note">View all monitored ARBOs ↗</div></button>
+  <button type="button" class="kpi" onclick="applyKpiFilter('submitted')" title="Show submitted ARBOs"><div class="kpi-label">Submitted</div><div class="kpi-value green" id="submittedCount">0</div><div class="kpi-note">View completed submissions ↗</div></button>
+  <button type="button" class="kpi" onclick="applyKpiFilter('ongoing')" title="Show ongoing ARBOs"><div class="kpi-label">Ongoing</div><div class="kpi-value cyan" id="ongoingCount">0</div><div class="kpi-note">View work already started ↗</div></button>
+  <button type="button" class="kpi" onclick="applyKpiFilter('pending')" title="Show ARBOs not yet started"><div class="kpi-label">Not Started</div><div class="kpi-value gold" id="pendingCount">73</div><div class="kpi-note">View awaiting commencement ↗</div></button>
 </section>
 
-<div class="small">An internet connection is required. The live dashboard and its data remain on the existing DAR PBD Google Apps Script service.</div>
+<section class="target-area">
+  <div class="target-label">OVERALL ACCOMPLISHMENT</div>
+  <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
+  <div class="progress-value" id="overallPercent">0.0%</div>
+</section>
+
+<main class="main-layout">
+
+<section class="scene-panel">
+  <div class="scene-top">
+    <div class="eyebrow" id="sceneEyebrow">MISSION STATUS</div>
+    <div class="scene-counter" id="sceneCounter">01 / 06</div>
+  </div>
+
+  <div class="scene-content">
+
+    <div class="scene active" id="scene0">
+      <h1 class="scene-title">Mission Status</h1>
+      <div class="scene-description">IT-eASy 2026 implementation monitoring across the 73 identified ARBOs.</div>
+      <div class="big-number cyan" id="sceneCompletion">0%</div>
+      <div class="big-caption">Overall submission accomplishment</div>
+      <div class="metric-row">
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('submitted')" title="View submitted ARBOs"><strong class="green" id="sceneSubmitted">0</strong><span>SUBMITTED ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('ongoing')" title="View ongoing ARBOs"><strong class="cyan" id="sceneOngoing">0</strong><span>ONGOING ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('pending')" title="View not started ARBOs"><strong class="gold" id="scenePending">73</strong><span>NOT STARTED ↗</span></button>
+      </div>
+      <div class="section-heading">MISSION PRIORITIES</div>
+      <div class="metric-row" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('overdue')" title="View overdue ARBOs"><strong class="red" id="sceneOverdue">0</strong><span>OVERDUE ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('grace')" title="View grace period ARBOs"><strong style="color:#c9adff" id="sceneGrace">0</strong><span>GRACE PERIOD ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('today')" title="View due today ARBOs"><strong class="orange" id="sceneToday">0</strong><span>DUE TODAY ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('critical')" title="View due in 1–3 days ARBOs"><strong class="gold" id="sceneNear">0</strong><span>DUE IN 1–3 DAYS ↗</span></button>
+      </div>
+      <div class="scene-description" id="missionMessage" style="margin-top:13px;">Monitoring data will appear when connected.</div>
+    </div>
+
+    <div class="scene" id="scene1">
+      <h1 class="scene-title">Personnel Accountability</h1>
+      <div class="scene-description">Accountability is assigned to the primary PILE personnel in Column G. Column H is assisting personnel only.</div>
+      <div class="person-list" id="personList"><div class="empty-state">Loading personnel data...</div></div>
+    </div>
+
+    <div class="scene" id="scene2">
+      <h1 class="scene-title">Municipality Performance</h1>
+      <div class="scene-description">Submission accomplishment by municipality.</div>
+      <div class="section-heading">SUBMISSION PERFORMANCE</div>
+      <div class="rank-list" id="municipalityList"><div class="empty-state">Loading municipality data...</div></div>
+    </div>
+
+    <div class="scene" id="scene3">
+      <h1 class="scene-title">Operational Radar</h1>
+      <div class="scene-description">Priority-ordered list of overdue and upcoming ARBO schedules.</div>
+      <div class="metric-row">
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('overdue')" title="View overdue ARBOs"><strong class="red" id="radarOverdue">0</strong><span>OVERDUE ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('today')" title="View due today ARBOs"><strong class="orange" id="radarToday">0</strong><span>DUE TODAY ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyUrgencyFilter('critical')" title="View next 3 days ARBOs"><strong class="gold" id="radarNear">0</strong><span>NEXT 3 DAYS ↗</span></button>
+      </div>
+      <div class="section-heading">PRIORITY QUEUE <span class="radar-queue-note">· NEXT 8 ITEMS</span></div>
+      <div class="activity-list" id="radarList"><div class="empty-state">No priority records available.</div></div>
+    </div>
+
+    <div class="scene" id="scene5">
+      <h1 class="scene-title">Follow-up Intelligence</h1>
+      <div class="scene-description">Action cues extracted from Column K remarks. These are review prompts—not changes to submission status or proof that an action has been completed.</div>
+      <div class="followup-summary" id="followupSummary"></div>
+      <div class="section-heading">REMARKS REQUIRING ATTENTION <span class="radar-queue-note" id="followupQueueNote">RULE-BASED REVIEW</span></div>
+      <div class="followup-list" id="followupList"><div class="empty-state">Loading remarks intelligence...</div></div>
+      <div class="followup-footnote">Classification uses explicit wording only. Always verify the complete source remark and coordinate with the responsible personnel.</div>
+    </div>
+
+    <div class="scene" id="scene4">
+      <h1 class="scene-title">Submission Activity</h1>
+      <div class="scene-description">Latest ARBO submissions recorded in the monitoring sheet.</div>
+      <div class="metric-row">
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('submitted')" title="View related ARBOs"><strong class="green" id="activitySubmitted">0</strong><span>TOTAL SUBMITTED ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('ongoing')" title="View related ARBOs"><strong class="cyan" id="activityStarted">0</strong><span>WITH START DATE ↗</span></button>
+        <button type="button" class="metric-box drill-metric" onclick="applyKpiFilter('not_started')" title="View ARBOs not yet started"><strong class="gold" id="activityRemaining">73</strong><span>NOT YET STARTED ↗</span></button>
+      </div>
+      <div class="submission-heading-row"><div class="section-heading">LATEST SUBMISSIONS</div><span class="submission-count" id="submissionCount">0 RECORDS</span></div>
+      <div class="submission-list activity-list" id="submissionList"><div class="empty-state">No submissions recorded yet.</div></div>
+    </div>
+
+
+  </div>
+
+  <div class="scene-footer">
+    <div class="scene-dots">
+      <button class="scene-dot active" onclick="goToScene(0)" aria-label="Scene 1"></button>
+      <button class="scene-dot" onclick="goToScene(1)" aria-label="Scene 2"></button>
+      <button class="scene-dot" onclick="goToScene(2)" aria-label="Scene 3"></button>
+      <button class="scene-dot" onclick="goToScene(3)" aria-label="Scene 4"></button>
+      <button class="scene-dot" onclick="goToScene(4)" aria-label="Scene 5"></button>
+      <button class="scene-dot" onclick="goToScene(5)" aria-label="Scene 6"></button>
+    </div>
+    <div class="control-group">
+      <button class="small-btn" id="pauseBtn" onclick="togglePause()">Ⅱ Pause</button>
+      <button class="small-btn" onclick="refreshData()">↻ Sync</button>
+      <button class="small-btn" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </div>
+</section>
+
+<aside class="constellation-panel">
+
+  <div class="const-head">
+    <div class="const-title" id="constTitle">ARBO PRIORITY CONSTELLATION</div>
+    <div class="const-count" id="constCount">73 RECORDS</div>
+  </div>
+  <div class="right-view-tabs" id="rightViewTabs">
+    <button class="right-tab active" id="tabConstellation" onclick="switchRightView('constellation')"><span>✦</span> CONSTELLATION</button>
+    <button class="right-tab" id="tabCalendar" onclick="switchRightView('calendar')"><span>▦</span> SCHEDULE CALENDAR <span class="tab-count" id="calendarTabCount">0</span></button>
+  </div>
+
+  <div id="constellationContent" style="display:flex;flex:1;min-height:0;flex-direction:column;">
+    <div class="priority-summary" id="prioritySummary">
+      <button type="button" class="priority-box overdue drill-priority" onclick="applyUrgencyFilter('overdue')" title="View Overdue ARBOs"><span class="priority-number red" id="countOverdue">0</span><span class="priority-label">Overdue ↗</span></button>
+      <button type="button" class="priority-box grace drill-priority" onclick="applyUrgencyFilter('grace')" title="View Grace period ARBOs"><span class="priority-number purple" id="countGrace">0</span><span class="priority-label">Grace period ↗</span></button>
+      <button type="button" class="priority-box today drill-priority" onclick="applyUrgencyFilter('today')" title="View Due today ARBOs"><span class="priority-number orange" id="countToday">0</span><span class="priority-label">Due today ↗</span></button>
+      <button type="button" class="priority-box critical drill-priority" onclick="applyUrgencyFilter('critical')" title="View 1–3 days ARBOs"><span class="priority-number gold" id="countCritical">0</span><span class="priority-label">1–3 days ↗</span></button>
+      <button type="button" class="priority-box approaching drill-priority" onclick="applyUrgencyFilter('approaching')" title="View 4–7 days ARBOs"><span class="priority-number cyan" id="countApproaching">0</span><span class="priority-label">4–7 days ↗</span></button>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot legend-submitted"></span>Submitted</div>
+      <div class="legend-item"><span class="legend-dot legend-ongoing"></span>Ongoing</div>
+      <div class="legend-item"><span class="legend-dot legend-pending"></span>Not started</div>
+      <div class="legend-item"><span class="legend-grace"></span>Grace period</div>
+      <div class="legend-item"><span class="legend-urgency"></span>Overdue border</div>
+    </div>
+
+    <div id="constellationFilterBar" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;margin:5px 0 8px;border:1px solid var(--line);border-radius:8px;background:rgba(20,45,67,.65);font-size:10px;color:var(--muted)">
+      <span id="constellationFilterLabel">FILTERED VIEW</span>
+      <button type="button" class="small-btn" onclick="clearKpiFilter()">Show all 73</button>
+    </div>
+    <div class="const-grid" id="constGrid"></div>
+
+    <div class="const-foot">
+      <span>SELECT A TILE TO VIEW ITS ARBO PROFILE</span>
+      <span id="constFootNote">73 ARBOs</span>
+    </div>
+  </div>
+
+  <div class="calendar-view" id="calendarView" style="display:none;">
+    <div class="calendar-toolbar">
+      <div>
+        <div class="calendar-kicker">PILE SCHEDULE OVERVIEW</div>
+        <div class="calendar-month" id="calendarMonthLabel">Month Year</div>
+      </div>
+      <div class="calendar-actions">
+        <button class="calendar-btn" onclick="changeCalendarMonth(-1)" aria-label="Previous month">‹</button>
+        <button class="calendar-btn" onclick="goCalendarToday()">Today</button>
+        <button class="calendar-btn" onclick="changeCalendarMonth(1)" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="calendar-layout">
+      <div class="calendar-main">
+        <div class="calendar-weekdays">
+          <div class="calendar-weekday">SUN</div><div class="calendar-weekday">MON</div><div class="calendar-weekday">TUE</div><div class="calendar-weekday">WED</div><div class="calendar-weekday">THU</div><div class="calendar-weekday">FRI</div><div class="calendar-weekday">SAT</div>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+      </div>
+      <div class="calendar-side">
+        <div class="calendar-side-kicker">SELECTED DATE</div>
+        <div class="calendar-selected-date" id="calendarSelectedDate">Today</div>
+        <div class="calendar-event-count" id="calendarEventCount">No scheduled activities</div>
+        <div class="calendar-events" id="calendarEvents"><div class="calendar-empty">Select a date to view scheduled ARBOs.</div></div>
+      </div>
+    </div>
+    <div class="calendar-legend">
+      <span><i class="lg-overdue"></i>Overdue</span><span><i class="lg-grace"></i>Grace period</span><span><i class="lg-today"></i>Today</span><span><i></i>Upcoming</span>
+    </div>
+    <div class="calendar-footer-note">Select a date to inspect scheduled ARBOs. Select an activity to open its profile.</div>
+  </div>
+
+  <div class="profile-view dossier-view" id="profileView" style="display:none;">
+    <div class="dossier-topline">
+      <div class="dossier-kicker">ARBO DOSSIER <span>·</span> PILE MONITORING RECORD</div>
+      <span class="profile-index" id="profileIndex">ARBO 01 / 73</span>
+    </div>
+
+    <div class="dossier-heading">
+      <div class="dossier-heading-main">
+        <div class="profile-name" id="profileName">ARBO Name</div>
+        <div class="dossier-subline" id="profileLocation">ARBO RECORD</div>
+      </div>
+      <span class="status-badge pending" id="profileStatus">NOT STARTED</span>
+    </div>
+
+    <div class="profile-alert later" id="profileAlert">Schedule information</div>
+
+    <div class="dossier-grid">
+      <section class="dossier-card dossier-identity">
+        <div class="dossier-label">ARBO INFORMATION</div>
+        <div class="dossier-pair">
+          <div><span class="field-label">Municipality</span><span class="field-value" id="profileMunicipality">—</span></div>
+          <div><span class="field-label">Barangay</span><span class="field-value" id="profileBarangay">—</span></div>
+        </div>
+        <div class="dossier-single">
+          <span class="field-label">Agrarian Reform Community</span>
+          <span class="field-value" id="profileArc">—</span>
+        </div>
+      </section>
+
+      <section class="dossier-card dossier-team">
+        <div class="dossier-label">ASSIGNED PILE TEAM</div>
+        <div class="dossier-pair">
+          <div><span class="field-label">Accountable · Column G</span><span class="field-value" id="profilePersonnel1">—</span></div>
+          <div><span class="field-label">Assisting · Column H</span><span class="field-value" id="profilePersonnel2">—</span></div>
+        </div>
+      </section>
+
+      <section class="dossier-card dossier-timeline">
+        <div class="dossier-label">IMPLEMENTATION TIMELINE</div>
+        <div class="timeline-track">
+          <div class="timeline-step">
+            <span class="timeline-marker start-marker"></span>
+            <div><span class="field-label">Date Started · Column I</span><span class="field-value" id="profileStarted">—</span></div>
+          </div>
+          <div class="timeline-connector"></div>
+          <div class="timeline-step">
+            <span class="timeline-marker submitted-marker"></span>
+            <div><span class="field-label">Date Submitted · Column J</span><span class="field-value" id="profileSubmitted">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dossier-card dossier-followup">
+        <div class="dossier-followup-top">
+          <div class="dossier-label">SCHEDULE & FOLLOW-UP</div>
+          <span class="field-label">COLUMNS F & K</span>
+        </div>
+        <div class="dossier-pair">
+          <div><span class="field-label">Scheduled Date</span><span class="field-value" id="profileSchedule">—</span></div>
+          <div class="remarks-cell">
+            <span class="field-label">Remarks / Follow-up</span>
+            <span class="field-value remarks-preview" id="profileRemarks">No remarks recorded</span>
+            <button type="button" class="remarks-expand" id="remarksExpand" onclick="openRemarksModal()" hidden>VIEW FULL REMARKS <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="dossier-footer">
+      <button class="nav-btn" onclick="navigateProfile(-1)">← PREVIOUS ARBO</button>
+      <button class="back-btn" onclick="backToConstellation()">BACK TO CONSTELLATION</button>
+      <button class="nav-btn" onclick="navigateProfile(1)">NEXT ARBO →</button>
+    </div>
+  </div>
+</aside>
+
 </main>
+
+<footer class="bottom-bar">
+  <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText" title="Offline mode displays the last successfully verified local snapshot.">CONNECTING TO SOURCE...</span></div>
+  <div id="lastUpdated">Last update: --</div>
+  <div>IT-eASy 2026 • DAR DAVAO CITY</div>
+</footer>
+
+</div>
+
+<div class="remarks-modal" id="remarksModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="remarksModalTitle">
+  <div class="remarks-modal-backdrop" onclick="closeRemarksModal()"></div>
+  <section class="remarks-modal-card">
+    <div class="remarks-modal-header">
+      <div>
+        <div class="remarks-modal-kicker">ARBO DOSSIER · COLUMN K</div>
+        <div class="remarks-modal-title" id="remarksModalTitle">Full remarks / follow-up</div>
+      </div>
+      <button type="button" class="remarks-modal-close" id="remarksModalClose" onclick="closeRemarksModal()" aria-label="Close full remarks">×</button>
+    </div>
+    <div class="remarks-modal-body" id="remarksModalBody"></div>
+    <div class="remarks-modal-footer">
+      <span>Complete source remark · Read-only</span>
+      <button type="button" class="remarks-modal-done" onclick="closeRemarksModal()">CLOSE</button>
+    </div>
+  </section>
+</div>
+
 <script>
-let deferredInstallPrompt = null;
-const installBtn = document.getElementById("installBtn");
-const installStatus = document.getElementById("installStatus");
-const manualHelp = document.getElementById("manualHelp");
+const TARGET = 73;
+const REFRESH_INTERVAL = 30000;
+const SCENE_INTERVAL = 12000;
+const OFFLINE_CACHE_KEY = "iteasy2026_dashboard_cache_v1";
+const OFFLINE_CACHE_VERSION = 1;
+const TIME_ZONE = "Asia/Manila";
 
-function isInstalled() {
-  return window.matchMedia("(display-mode: standalone)").matches ||
-         window.matchMedia("(display-mode: fullscreen)").matches ||
-         window.navigator.standalone === true;
+let DATA = [];
+let currentScene = 0;
+let sceneTimer = null;
+let sceneRotationElapsed = 0;
+let refreshTimer = null;
+let isPaused = false;
+let selectedSequence = null;
+let lastRefresh = null;
+let refreshInFlight = false;
+let activeRightView = "constellation";
+let profileReturnView = "constellation";
+let calendarViewDate = new Date();
+let selectedCalendarDate = todayKey();
+let constellationStatusFilter = "all";
+let constellationMunicipalityFilter = "";
+let constellationPersonnelFilter = "";
+let constellationUrgencyFilter = "";
+
+function switchRightView(view) {
+  // Always allow the user to switch the right-hand panel.
+  // Profile navigation is handled separately by backToConstellation().
+  activeRightView = view === "calendar" ? "calendar" : "constellation";
+  const isCalendar = activeRightView === "calendar";
+
+  const constellation = document.getElementById("constellationContent");
+  const calendar = document.getElementById("calendarView");
+  const profile = document.getElementById("profileView");
+  const tabs = document.getElementById("rightViewTabs");
+
+  if (profile) profile.style.display = "none";
+  if (constellation) constellation.style.display = isCalendar ? "none" : "flex";
+  if (calendar) calendar.style.display = isCalendar ? "flex" : "none";
+  if (tabs) tabs.style.display = "flex";
+
+  document.getElementById("tabConstellation").classList.toggle("active", !isCalendar);
+  document.getElementById("tabCalendar").classList.toggle("active", isCalendar);
+  document.getElementById("constTitle").textContent =
+    isCalendar ? "PILE SCHEDULE CALENDAR" : "ARBO PRIORITY CONSTELLATION";
+  document.getElementById("constCount").textContent =
+    isCalendar ? "MONTHLY VIEW" : (constellationMunicipalityFilter || constellationStatusFilter !== "all" ? "FILTERED VIEW" : DATA.length + " RECORDS");
+
+  selectedSequence = null;
+  if (isCalendar) renderCalendar();
+  else renderConstellation();
 }
 
-function showInstalledState() {
-  installBtn.hidden = true;
-  installStatus.innerHTML = "<strong>IT-eASy is installed.</strong> Open it from your Android home screen.";
-  manualHelp.hidden = true;
+function updateCalendarTabCount() {
+  const count = DATA.filter(row => !!parseDateKey(row.schedule) && getStatus(row) !== "submitted").length;
+  const badge = document.getElementById("calendarTabCount");
+  if (badge) badge.textContent = count;
 }
 
-if (isInstalled()) {
-  showInstalledState();
+
+const SCENE_NAMES = [
+  "MISSION STATUS",
+  "PERSONNEL ACCOUNTABILITY",
+  "MUNICIPALITY PERFORMANCE",
+  "OPERATIONAL RADAR",
+  "SUBMISSION ACTIVITY",
+  "FOLLOW-UP INTELLIGENCE"
+];
+
+function clean(value) {
+  if (value === null || value === undefined) return "";
+  const result = String(value).trim();
+  if (!result || result === "-" || result.toLowerCase() === "n/a") return "";
+  return result;
 }
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  installBtn.hidden = false;
-  installStatus.innerHTML = "<strong>Ready to install.</strong> Tap the button above, then confirm when Android asks.";
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function normalizeRows(rows) {
+  return (rows || []).map(row => ({
+    sequence:Number(row[0]),
+    name:clean(row[1]),
+    municipality:clean(row[2]),
+    barangay:clean(row[3]),
+    arc:clean(row[4]),
+    schedule:clean(row[5]),
+    personnel1:clean(row[6]),
+    personnel2:clean(row[7]),
+    started:clean(row[8]),
+    submitted:clean(row[9]),
+    remarks:clean(row[10])
+  })).filter(row =>
+    Number.isInteger(row.sequence) &&
+    row.sequence >= 1 && row.sequence <= TARGET
+  ).sort((a,b) => a.sequence - b.sequence);
+}
+
+function getStatus(row) {
+  if (row.submitted) return "submitted";
+  if (row.started) return "ongoing";
+  return "pending";
+}
+
+function isAwaitingReschedule(row) {
+  const remark = clean(row.remarks).toLowerCase();
+  return /\\b(re[- ]?schedul(?:e|ed|ing)|reschedul(?:e|ed|ing))\\b/.test(remark);
+}
+
+function statusLabel(status) {
+  return status === "submitted" ? "Submitted" :
+         status === "ongoing" ? "Ongoing" : "Not Started";
+}
+
+/* Date handling: all comparisons use Asia/Manila calendar dates. */
+function todayKey() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone:TIME_ZONE, year:"numeric", month:"2-digit", day:"2-digit"
+  }).formatToParts(new Date());
+
+  const p = {};
+  parts.forEach(x => p[x.type] = x.value);
+  return `${p.year}-${p.month}-${p.day}`;
+}
+
+function parseDateKey(value) {
+  if (!value) return null;
+  const s = String(value).trim();
+
+  // ISO date from Code.gs.
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) return makeDateKey(+m[1], +m[2], +m[3]);
+
+  // Remove optional labels such as (PM) after the date.
+  const cleaned = s.replace(/\s*\([^)]*\)\s*$/, "").trim();
+
+  // Accept two- or four-digit years and slash, dot, or dash separators.
+  m = cleaned.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);
+  if (m) {
+    let a = +m[1], b = +m[2], y = +m[3];
+    if (y < 100) y += 2000;
+    if (a > 12) return makeDateKey(y, b, a);
+    if (b > 12) return makeDateKey(y, a, b);
+
+    // Ambiguous dates default to Philippine day/month/year.
+    return makeDateKey(y, b, a);
+  }
+
+  // Month name dates or other browser-recognized formats.
+  const d = new Date(cleaned);
+  if (!isNaN(d.getTime())) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone:TIME_ZONE, year:"numeric", month:"2-digit", day:"2-digit"
+    }).formatToParts(d);
+    const p = {};
+    parts.forEach(x => p[x.type] = x.value);
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+  return null;
+}
+
+function makeDateKey(y,m,d) {
+  const test = new Date(Date.UTC(y,m-1,d));
+  if (test.getUTCFullYear() !== y ||
+      test.getUTCMonth() !== m-1 ||
+      test.getUTCDate() !== d) return null;
+  return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+
+function dayDifference(dateKey) {
+  if (!dateKey) return null;
+  const a = Date.parse(todayKey() + "T00:00:00Z");
+  const b = Date.parse(dateKey + "T00:00:00Z");
+  return Math.round((b-a)/86400000);
+}
+
+function formatDate(value) {
+  if (!value) return "Not recorded";
+  const key = parseDateKey(value);
+  if (!key) return value;
+
+  const [y,m,d] = key.split("-").map(Number);
+  const date = new Date(Date.UTC(y,m-1,d));
+  return new Intl.DateTimeFormat("en-PH", {
+    timeZone:"UTC", day:"numeric", month:"short", year:"numeric"
+  }).format(date);
+}
+
+/*
+  Urgency is independent from implementation status.
+  Submitted records are always completed.
+*/
+function getUrgency(row) {
+  if (getStatus(row) === "submitted") {
+    return {key:"completed", label:"Submitted", days:null};
+  }
+
+  if (isAwaitingReschedule(row)) {
+    return {key:"unscheduled", label:"For re-scheduling", days:null};
+  }
+
+  const dateKey = parseDateKey(row.schedule);
+  if (!dateKey) {
+    return {
+      key:"unscheduled",
+      label:row.remarks || "No schedule recorded",
+      days:null
+    };
+  }
+
+  const days = dayDifference(dateKey);
+
+  // Three calendar days after conduct = overdue.
+  if (days <= -3) {
+    return {
+      key:"overdue",
+      label:Math.abs(days) + " days after conduct — OVERDUE",
+      days:days
+    };
+  }
+
+  // First and second days after conduct remain within the grace period.
+  if (days < 0) {
+    return {
+      key:"grace",
+      label:Math.abs(days) + " day(s) after conduct — Submission period",
+      days:days
+    };
+  }
+
+  if (days === 0) {
+    return {key:"today", label:"Scheduled today", days:0};
+  }
+
+  if (days <= 3) {
+    return {key:"critical", label:"Due in " + days + " day(s)", days:days};
+  }
+
+  if (days <= 7) {
+    return {key:"approaching", label:"Due in " + days + " day(s)", days:days};
+  }
+
+  return {key:"later", label:"Scheduled in " + days + " days", days:days};
+}
+
+function getCounts() {
+  const counts = {
+    submitted:0, ongoing:0, pending:0,
+    overdue:0, grace:0, today:0, critical:0, approaching:0, unscheduled:0
+  };
+
+  DATA.forEach(row => {
+    counts[getStatus(row)]++;
+    const urgency = getUrgency(row);
+    if (counts[urgency.key] !== undefined) counts[urgency.key]++;
+  });
+
+  return counts;
+}
+
+/* INITIALIZATION AND OFFLINE-RESILIENT REFRESH */
+document.addEventListener("DOMContentLoaded", () => {
+  updateClock();
+  setInterval(updateClock,1000);
+  startSceneRotation();
+
+  // Render the last verified snapshot immediately, before attempting a live sync.
+  restoreCachedData();
+  refreshData();
+  refreshTimer = setInterval(() => {
+    if (document.visibilityState !== "hidden") refreshData();
+  },REFRESH_INTERVAL);
+
+  window.addEventListener("offline", () => {
+    if (DATA.length === TARGET) {
+      setSyncState("offline","OFFLINE MODE • SHOWING LAST VERIFIED DATA");
+    } else {
+      setSyncState("offline","OFFLINE • NO SAVED DASHBOARD DATA");
+    }
+  });
+
+  window.addEventListener("online", () => {
+    setSyncState("loading","CONNECTION RESTORED • SYNCING...");
+    refreshData();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && navigator.onLine) {
+      refreshData();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.getElementById("remarksModal").classList.contains("open")) {
+      closeRemarksModal();
+      return;
+    }
+    if (event.key === "Escape" && selectedSequence !== null) {
+      backToConstellation();
+    }
+  });
 });
 
-installBtn.addEventListener("click", async () => {
-  if (!deferredInstallPrompt) {
-    installStatus.innerHTML = "<strong>Install option unavailable in this browser.</strong> Open this page in Google Chrome and use the ⋮ menu, then choose Install app or Add to Home screen.";
-    manualHelp.hidden = false;
+function isValidDashboardRows(rows) {
+  if (!Array.isArray(rows)) return false;
+  const normalized = normalizeRows(rows);
+  const unique = new Set(normalized.map(row => row.sequence));
+  return normalized.length === TARGET && unique.size === TARGET;
+}
+
+function restoreCachedData() {
+  try {
+    const raw = localStorage.getItem(OFFLINE_CACHE_KEY);
+    if (!raw) return false;
+
+    const cached = JSON.parse(raw);
+    if (!cached || cached.version !== OFFLINE_CACHE_VERSION ||
+        !Array.isArray(cached.rows) || !isValidDashboardRows(cached.rows)) {
+      return false;
+    }
+
+    DATA = normalizeRows(cached.rows);
+    lastRefresh = cached.savedAt ? new Date(cached.savedAt) : null;
+
+    renderDashboard();
+    const savedLabel = lastRefresh && !isNaN(lastRefresh.getTime())
+      ? lastRefresh.toLocaleString("en-PH")
+      : "unknown time";
+
+    document.getElementById("lastUpdated").textContent =
+      "Last successful sync: " + savedLabel + " • Cached copy";
+    setSyncState(navigator.onLine ? "offline" : "offline",
+      "CACHED DATA LOADED • LAST SYNC " + savedLabel.toUpperCase());
+    return true;
+  } catch (error) {
+    console.warn("Unable to restore IT-eASy offline cache:", error);
+    return false;
+  }
+}
+
+function saveDashboardCache(rows, savedAt) {
+  try {
+    // Cache only after the 73-record integrity check succeeds.
+    const payload = {
+      version: OFFLINE_CACHE_VERSION,
+      savedAt: savedAt.toISOString(),
+      rows: rows
+    };
+    localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(payload));
+    return true;
+  } catch (error) {
+    // Quota/private-browsing restrictions must never break live dashboard use.
+    console.warn("Unable to save IT-eASy offline cache:", error);
+    return false;
+  }
+}
+
+function refreshData() {
+  if (refreshInFlight) return;
+  if (!navigator.onLine) {
+    setSyncState("offline", DATA.length === TARGET
+      ? "OFFLINE MODE • SHOWING LAST VERIFIED DATA"
+      : "OFFLINE • NO SAVED DASHBOARD DATA");
     return;
   }
 
-  deferredInstallPrompt.prompt();
-  const choice = await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
+  refreshInFlight = true;
+  setSyncState("loading", "SYNCING SOURCE DATA...");
 
-  if (choice && choice.outcome === "accepted") {
-    installBtn.hidden = true;
-    installStatus.innerHTML = "<strong>Installation accepted.</strong> Follow the Android prompt to finish adding IT-eASy to your home screen.";
-  } else {
-    installStatus.innerHTML = "<strong>Installation was not completed.</strong> You can try again from Chrome's ⋮ menu using Install app.";
-    manualHelp.hidden = false;
+  const callbackName = "iteasyJsonp_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  let script = null;
+  let timeout = null;
+  const cleanup = () => {
+    if (script && script.parentNode) script.parentNode.removeChild(script);
+    if (timeout) clearTimeout(timeout);
+    try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+  };
+
+  window[callbackName] = response => {
+    cleanup();
+    refreshInFlight = false;
+    if (!response || response.success !== true || !isValidDashboardRows(response.rows)) {
+      setSyncState("error", "DATA CHECK FAILED • LAST VERIFIED COPY RETAINED");
+      return;
+    }
+    const rows = normalizeRows(response.rows);
+    const refreshed = new Date();
+    DATA = rows;
+    lastRefresh = refreshed;
+    saveDashboardCache(response.rows, refreshed);
+    renderDashboard();
+    setSyncState("ok", "LIVE SOURCE CONNECTED • 73 ARBO RECORDS VERIFIED");
+    document.getElementById("lastUpdated").textContent =
+      "Last successful sync: " + lastRefresh.toLocaleTimeString("en-PH");
+  };
+
+  script = document.createElement("script");
+  script.async = true;
+  script.onerror = () => {
+    cleanup();
+    refreshInFlight = false;
+    setSyncState(DATA.length === TARGET ? "offline" : "error",
+      DATA.length === TARGET
+        ? "SOURCE UNAVAILABLE • SHOWING LAST VERIFIED DATA"
+        : "SOURCE CONNECTION ERROR • NO VERIFIED CACHE");
+  };
+  const base = "https://script.google.com/macros/s/AKfycbwAuTjhTwsfSKW2TWa1MFpeuUnu2JDCOZTphEJd40jXenX9fh_UCVN-dzI5NQYw8e6s-Q/exec";
+  script.src = base + "?action=dashboardData&callback=" + encodeURIComponent(callbackName) + "&_=" + Date.now();
+  timeout = setTimeout(() => {
+    cleanup();
+    refreshInFlight = false;
+    setSyncState(DATA.length === TARGET ? "offline" : "error",
+      DATA.length === TARGET ? "SYNC TIMED OUT • SHOWING CACHED DATA" : "SOURCE CONNECTION TIMED OUT");
+  }, 20000);
+  document.head.appendChild(script);
+}
+
+function setSyncState(state,message) {
+  const dot = document.getElementById("syncDot");
+  dot.classList.toggle("error",state === "error");
+  dot.classList.toggle("offline",state === "offline");
+  document.getElementById("syncText").textContent = message;
+
+  const liveDot = document.getElementById("connectionLiveDot");
+  const liveText = document.getElementById("connectionLiveText");
+  if (liveDot) {
+    liveDot.style.background = state === "ok" ? "var(--green)" :
+      state === "loading" ? "var(--orange)" :
+      state === "offline" || state === "error" ? "var(--red)" : "";
+    liveDot.style.boxShadow = state === "ok" ? "0 0 10px var(--green)" : "none";
   }
-});
+  if (liveText) {
+    liveText.textContent = state === "ok" ? "LIVE MONITORING" :
+      state === "loading" ? "SYNCING" :
+      state === "offline" ? "OFFLINE / CACHED" :
+      state === "error" ? "SOURCE ERROR" : "CONNECTING";
+  }
+}
 
-window.addEventListener("appinstalled", () => {
-  showInstalledState();
-});
+function renderDashboard() {
+  renderKPIs();
+  renderScenes();
+  renderConstellation();
+  renderCalendar();
+  updateCalendarTabCount();
+  if (selectedSequence === null) {
+    document.getElementById("constTitle").textContent = activeRightView === "calendar" ? "PILE SCHEDULE CALENDAR" : "ARBO PRIORITY CONSTELLATION";
+    document.getElementById("constCount").textContent = activeRightView === "calendar" ? "MONTHLY VIEW" : DATA.length+" RECORDS";
+  }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  if (selectedSequence !== null) {
+    const selected = DATA.find(row => row.sequence === selectedSequence);
+    if (selected) renderProfile(selected);
+    else backToConstellation();
+  }
+}
+
+/* KPI */
+function renderKPIs() {
+  const c = getCounts();
+  const percent = c.submitted / TARGET * 100;
+
+  document.getElementById("totalArbos").textContent = TARGET;
+  document.getElementById("submittedCount").textContent = c.submitted;
+  document.getElementById("ongoingCount").textContent = c.ongoing;
+  document.getElementById("pendingCount").textContent = c.pending;
+
+  document.getElementById("overallProgress").style.width = percent + "%";
+  document.getElementById("overallPercent").textContent = percent.toFixed(1) + "%";
+
+  document.getElementById("sceneCompletion").textContent = percent.toFixed(1) + "%";
+  document.getElementById("sceneSubmitted").textContent = c.submitted;
+  document.getElementById("sceneOngoing").textContent = c.ongoing;
+  document.getElementById("scenePending").textContent = c.pending;
+
+  document.getElementById("sceneOverdue").textContent = c.overdue;
+  document.getElementById("sceneGrace").textContent = c.grace;
+  document.getElementById("sceneToday").textContent = c.today;
+  document.getElementById("sceneNear").textContent = c.critical;
+
+  document.getElementById("radarOverdue").textContent = c.overdue;
+  document.getElementById("radarToday").textContent = c.today;
+  document.getElementById("radarNear").textContent = c.critical;
+
+  document.getElementById("activitySubmitted").textContent = c.submitted;
+  document.getElementById("activityStarted").textContent =
+    DATA.filter(row => !!row.started).length;
+  document.getElementById("activityRemaining").textContent = TARGET-c.submitted;
+
+  document.getElementById("countOverdue").textContent = c.overdue;
+  document.getElementById("countGrace").textContent = c.grace;
+  document.getElementById("countToday").textContent = c.today;
+  document.getElementById("countCritical").textContent = c.critical;
+  document.getElementById("countApproaching").textContent = c.approaching;
+
+  let message = "No submissions have been recorded yet.";
+  if (c.submitted === TARGET) {
+    message = "All 73 ARBOs have submitted. Mission target achieved.";
+  } else {
+    message = `${c.submitted} of 73 ARBOs submitted. ${c.overdue} overdue, ` +
+      `${c.today} due today, and ${c.critical+c.approaching} scheduled within 7 days.`;
+  }
+  document.getElementById("missionMessage").textContent = message;
+}
+
+/* SCENES */
+function renderScenes() {
+  renderPersonnel();
+  renderMunicipalities();
+  renderRadar();
+  renderSubmissions();
+  renderFollowups();
+  renderCalendar();
+}
+
+function renderPersonnel() {
+  const assignments = {};
+
+  DATA.forEach(row => {
+    // Column G (personnel1) is the sole accountable person.
+    // Column H (personnel2) is assisting personnel and receives no workload credit.
+    const person = row.personnel1;
+    if (!person) return;
+
+    if (!assignments[person]) {
+      assignments[person] = {total:0,submitted:0,overdue:0,upcoming:0};
+    }
+
+    assignments[person].total++;
+    if (getStatus(row) === "submitted") assignments[person].submitted++;
+
+    const urgency = getUrgency(row);
+    if (urgency.key === "overdue") assignments[person].overdue++;
+    if (["grace","today","critical","approaching"].includes(urgency.key)) {
+      assignments[person].upcoming++;
+    }
+  });
+
+  const people = Object.entries(assignments)
+    .sort((a,b) => (b[1].overdue-a[1].overdue) ||
+      (b[1].submitted/b[1].total-a[1].submitted/a[1].total));
+
+  const container = document.getElementById("personList");
+
+  if (!people.length) {
+    container.innerHTML = '<div class="empty-state">No personnel assignments recorded.</div>';
+    return;
+  }
+
+  container.innerHTML = people.map(([name,s]) => {
+    const pct = s.total ? s.submitted/s.total*100 : 0;
+    return `<button type="button" class="person-card" onclick='applyPersonnelFilter(${JSON.stringify(name)})' title="Show ARBOs assigned to ${escapeHtml(name)}">
+      <div class="person-name">${escapeHtml(name)}</div>
+      <div class="person-stats">${s.submitted}/${s.total} submitted • ${s.overdue} overdue • ${s.upcoming} upcoming</div>
+      <div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>
+      <div class="person-stats" style="color:var(--cyan);margin-top:6px">VIEW ASSIGNED ARBOs →</div>
+    </button>`;
+  }).join("");
+}
+
+function renderMunicipalities() {
+  const municipalities = {};
+
+  DATA.forEach(row => {
+    const name = row.municipality || "Unspecified";
+    if (!municipalities[name]) municipalities[name] = {total:0,submitted:0,overdue:0};
+    municipalities[name].total++;
+    if (getStatus(row) === "submitted") municipalities[name].submitted++;
+    if (getUrgency(row).key === "overdue") municipalities[name].overdue++;
+  });
+
+  const entries = Object.entries(municipalities).sort((a,b) =>
+    (b[1].submitted/b[1].total-a[1].submitted/a[1].total) ||
+    (b[1].submitted-a[1].submitted) ||
+    a[0].localeCompare(b[0])
+  );
+
+  const container = document.getElementById("municipalityList");
+  if (!entries.length) {
+    container.innerHTML = '<div class="empty-state">No municipality data available.</div>';
+    return;
+  }
+
+  container.innerHTML = entries.map(([name,s]) => {
+    const pct = s.submitted/s.total*100;
+    return `<button type="button" class="rank-row municipality-drilldown" data-municipality="${escapeHtml(name)}" title="Click to view ${escapeHtml(name)} ARBOs" aria-label="View ${escapeHtml(name)}: ${s.submitted} of ${s.total} submitted">
+      <div class="rank-name">${escapeHtml(name)}</div>
+      <div class="rank-track"><div class="rank-fill" style="width:${pct}%"></div></div>
+      <div class="rank-value">${s.submitted}/${s.total} <span class="rank-percent">· ${Math.round(pct)}%</span></div>
+    </button>`;
+  }).join("");
+
+  // Delegated click handler survives every scene refresh/re-render.
+  container.onclick = event => {
+    const button = event.target.closest("[data-municipality]");
+    if (!button || !container.contains(button)) return;
+    applyMunicipalityFilter(button.dataset.municipality);
+  };
+}
+
+function priorityRank(row) {
+  const key = getUrgency(row).key;
+  const ranks = {
+    overdue:0, grace:1, today:2, critical:3, approaching:4,
+    later:5, unscheduled:6, completed:7
+  };
+  return ranks[key];
+}
+
+function renderRadar() {
+  const rows = DATA
+    .filter(row => getStatus(row) !== "submitted")
+    .sort((a,b) => {
+      const rank = priorityRank(a)-priorityRank(b);
+      if (rank !== 0) return rank;
+
+      const da = getUrgency(a).days;
+      const db = getUrgency(b).days;
+      if (da === null && db === null) return a.sequence-b.sequence;
+      if (da === null) return 1;
+      if (db === null) return -1;
+      return da-db;
+    })
+    .slice(0,8);
+
+  const container = document.getElementById("radarList");
+
+  if (!rows.length) {
+    container.innerHTML = '<div class="empty-state">No outstanding ARBO records.</div>';
+    return;
+  }
+
+  container.innerHTML = rows.map((row, index) => {
+    const urgency = getUrgency(row);
+    const tone = urgency.key === "overdue" ? "overdue" :
+      urgency.key === "grace" ? "grace" :
+      urgency.key === "today" ? "today" :
+      urgency.key === "critical" ? "critical" :
+      urgency.key === "approaching" ? "approaching" : "later";
+    const tag = urgency.key === "overdue" ? "OVERDUE" :
+      urgency.key === "grace" ? "SUBMISSION WINDOW" :
+      urgency.key === "today" ? "DUE TODAY" :
+      urgency.key === "critical" ? "DUE SOON" :
+      urgency.key === "approaching" ? "UPCOMING" : "SCHEDULED";
+
+    return `<button type="button" class="radar-row radar-${tone} activity-drill" onclick="openArboProfile(${row.sequence})" title="Open ARBO ${row.sequence} profile" aria-label="Open ${escapeHtml(row.name || "ARBO "+row.sequence)} profile. ${escapeHtml(urgency.label)}">
+      <span class="radar-index">${String(index+1).padStart(2,"0")}</span>
+      <span class="radar-main">
+        <span class="radar-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span>
+        <span class="radar-detail">ARBO ${String(row.sequence).padStart(2,"0")} <span class="radar-separator">•</span> ${escapeHtml(urgency.label)}${row.remarks ? " <span class='radar-separator'>•</span> " + escapeHtml(row.remarks) : ""}</span>
+      </span>
+      <span class="radar-status">${tag}</span>
+      <span class="radar-open" aria-hidden="true">↗</span>
+    </button>`;
+  }).join("");
+}
+
+
+function classifyRemark(remark) {
+  const value = String(remark || "").toLowerCase();
+  if (!value.trim()) return null;
+
+  const rules = [
+    { key:"reschedule", label:"RESCHEDULE", patterns:[/\b(re[\s-]?schedule|reschedul(e|ing)|move (the )?schedule|new schedule|change (the )?date)\b/] },
+    { key:"validation", label:"FOR VALIDATION", patterns:[/\b(for|subject to|pending) (field )?validation\b/, /\b(validate|verification|verify|for checking)\b/] },
+    { key:"compliance", label:"FOR COMPLIANCE", patterns:[/\b(for|pending) compliance\b/, /\bcomply|compliance requirements?\b/] },
+    { key:"documents", label:"DOCUMENTS", patterns:[/\b(submit|submission|provide|attach|lacking|missing|required) (the )?(document|documents|requirements?|supporting papers)\b/, /\b(documentary requirements?|lacking documents?|incomplete documents?)\b/] },
+    { key:"coordinate", label:"COORDINATION", patterns:[/\b(coordinate|coordination|follow[\s-]?up|follow up with|awaiting response|for confirmation)\b/] }
+  ];
+
+  for (const rule of rules) {
+    if (rule.patterns.some(pattern => pattern.test(value))) {
+      return {key:rule.key, label:rule.label};
+    }
+  }
+  return {key:"review", label:"REVIEW REMARK"};
+}
+
+function renderFollowups() {
+  const items = DATA
+    .map(row => ({row, cue:classifyRemark(row.remarks)}))
+    .filter(item => item.cue)
+    .sort((a,b) => {
+      const order = {reschedule:0,validation:1,compliance:2,documents:3,coordinate:4,review:5};
+      return order[a.cue.key]-order[b.cue.key] || a.row.sequence-b.row.sequence;
+    });
+
+  const counts = {
+    reschedule:items.filter(x => x.cue.key === "reschedule").length,
+    validation:items.filter(x => x.cue.key === "validation").length,
+    compliance:items.filter(x => x.cue.key === "compliance").length,
+    documents:items.filter(x => x.cue.key === "documents").length,
+    coordinate:items.filter(x => x.cue.key === "coordinate").length,
+    review:items.filter(x => x.cue.key === "review").length
+  };
+
+  const summary = document.getElementById("followupSummary");
+  if (summary) {
+    const stats = [
+      ["reschedule","RESCHEDULE REQUESTS"],
+      ["validation","VALIDATION CUES"],
+      ["compliance","COMPLIANCE CUES"],
+      ["documents","DOCUMENT CUES"]
+    ];
+    summary.innerHTML = stats.map(([key,label]) =>
+      `<div class="followup-stat"><strong>${counts[key]}</strong><span>${label}</span></div>`
+    ).join("");
+  }
+
+  const note = document.getElementById("followupQueueNote");
+  if (note) note.textContent = `${items.length} REMARKS FLAGGED`;
+
+  const container = document.getElementById("followupList");
+  if (!container) return;
+  if (!items.length) {
+    container.innerHTML = '<div class="empty-state">No remarks currently contain a recognized follow-up cue.</div>';
+    return;
+  }
+
+  const visible = items.slice(0,10);
+  container.innerHTML = visible.map(({row,cue},index) => `
+    <button type="button" class="followup-row" onclick="openArboProfile(${row.sequence})"
+      title="Open ARBO ${row.sequence} profile and review the complete source remark"
+      aria-label="Open ${escapeHtml(row.name || "ARBO "+row.sequence)}. Remark cue: ${escapeHtml(cue.label)}">
+      <span class="followup-number">${String(index+1).padStart(2,"0")}</span>
+      <span class="followup-main">
+        <span class="followup-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span>
+        <span class="followup-remark">${escapeHtml(row.remarks)}</span>
+      </span>
+      <span class="followup-tag ${cue.key}">${cue.label}</span>
+    </button>
+  `).join("");
+}
+
+function renderSubmissions() {
+  const rows = DATA.filter(row => row.submitted)
+    .sort((a,b) => {
+      const da = parseDateKey(a.submitted);
+      const db = parseDateKey(b.submitted);
+      if (!da && !db) return b.sequence-a.sequence;
+      if (!da) return 1;
+      if (!db) return -1;
+      return db.localeCompare(da);
+    });
+
+  const total = rows.length;
+  const latestEight = rows.slice(0, 8);
+  const container = document.getElementById("submissionList");
+
+  if (!rows.length) {
+    container.innerHTML = '<div class="empty-state">No submissions recorded yet.</div>';
+    return;
+  }
+
+  const count = document.getElementById("submissionCount");
+  if (count) count.textContent = `LATEST ${Math.min(total, 8)} OF ${total} • NEWEST FIRST`;
+  container.classList.toggle("density-dense", total > 4 && total <= 6);
+  container.classList.toggle("density-ultra", total > 6);
+  container.innerHTML = latestEight.map((row, index) => `
+    <button type="button" class="submission-card activity-drill" onclick="openArboProfile(${row.sequence})" title="${escapeHtml(row.name || "ARBO "+row.sequence)} — submitted ${escapeHtml(formatDate(row.submitted))}. Open profile." aria-label="Open ${escapeHtml(row.name || "ARBO "+row.sequence)} submission details">
+      <span class="submission-rank">${String(index+1).padStart(2,"0")}</span>
+      <span class="submission-check" aria-hidden="true">✓</span>
+      <span class="submission-copy"><span class="submission-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span><span class="submission-meta">ARBO ${String(row.sequence).padStart(2,"0")} <span>•</span> Successfully submitted</span></span>
+      <span class="submission-date"><strong>${escapeHtml(formatDate(row.submitted))}</strong><small>SUBMITTED</small></span>
+      <span class="submission-arrow" aria-hidden="true">↗</span>
+    </button>
+  `).join("");
+}
+
+/* MINI SCHEDULE CALENDAR */
+function dateKeyFromParts(year, monthIndex, day) {
+  return `${year}-${String(monthIndex+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+}
+
+function calendarRowsForDate(dateKey) {
+  return DATA.filter(row => parseDateKey(row.schedule) === dateKey)
+    .sort((a,b) => a.sequence-b.sequence);
+}
+
+function calendarDotClass(row) {
+  const urgency = getUrgency(row).key;
+  if (urgency === "overdue") return "overdue";
+  if (urgency === "grace") return "grace";
+  if (urgency === "today") return "today";
+  return "upcoming";
+}
+
+function renderCalendar() {
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+  const monthLabel = new Intl.DateTimeFormat("en-PH", {month:"long",year:"numeric",timeZone:"UTC"})
+    .format(new Date(Date.UTC(year,month,1)));
+  document.getElementById("calendarMonthLabel").textContent = monthLabel;
+
+  const firstWeekday = new Date(year,month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const previousMonthDays = new Date(year,month,0).getDate();
+  const today = todayKey();
+  const cells = [];
+
+  for (let i=0; i<42; i++) {
+    let day, cellYear=year, cellMonth=month, outside=false;
+    if (i < firstWeekday) {
+      day = previousMonthDays-firstWeekday+i+1;
+      cellMonth = month-1;
+      if (cellMonth < 0) { cellMonth=11; cellYear--; }
+      outside = true;
+    } else if (i >= firstWeekday+daysInMonth) {
+      day = i-(firstWeekday+daysInMonth)+1;
+      cellMonth = month+1;
+      if (cellMonth > 11) { cellMonth=0; cellYear++; }
+      outside = true;
+    } else {
+      day = i-firstWeekday+1;
+    }
+
+    const key = dateKeyFromParts(cellYear,cellMonth,day);
+    const events = calendarRowsForDate(key);
+    const classes = ["calendar-day",outside?"outside":"",key===today?"today":"",key===selectedCalendarDate?"selected":"",events.length?"has-events":""].filter(Boolean).join(" ");
+    const dots = events.slice(0,3).map(row => `<i class="calendar-dot ${calendarDotClass(row)}"></i>`).join("");
+    const extra = events.length > 3 ? `<span style="font-size:7px;color:var(--muted)">+${events.length-3}</span>` : "";
+    cells.push(`<button class="${classes}" type="button" onclick="selectCalendarDate('${key}')" title="${events.length} scheduled ARBO(s)"><span class="calendar-day-number">${day}</span><span class="calendar-dots">${dots}${extra}</span></button>`);
+  }
+  document.getElementById("calendarDays").innerHTML = cells.join("");
+  renderCalendarEvents();
+}
+
+function renderCalendarEvents() {
+  const selected = selectedCalendarDate || todayKey();
+  const [y,m,d] = selected.split("-").map(Number);
+  const selectedDate = new Date(Date.UTC(y,m-1,d));
+  document.getElementById("calendarSelectedDate").textContent = new Intl.DateTimeFormat("en-PH", {weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(selectedDate);
+  const rows = calendarRowsForDate(selected);
+  document.getElementById("calendarEventCount").textContent = rows.length ? `${rows.length} scheduled ARBO${rows.length===1?"":"s"}` : "No scheduled activities";
+  const container = document.getElementById("calendarEvents");
+  if (!rows.length) {
+    container.innerHTML = '<div class="calendar-empty">No PILE activities are scheduled for this date. Choose another date to inspect the calendar.</div>';
+    return;
+  }
+  container.innerHTML = rows.map(row => {
+    const urgency = getUrgency(row);
+    const status = statusLabel(getStatus(row));
+    return `<button type="button" class="calendar-event" style="text-align:left;color:inherit;cursor:pointer" onclick="openArboProfile(${row.sequence})" title="Open ARBO profile">
+      <span class="calendar-event-bar ${calendarDotClass(row)}"></span>
+      <span><span class="calendar-event-name">${escapeHtml(row.name || "ARBO "+row.sequence)}</span><span class="calendar-event-meta">ARBO ${String(row.sequence).padStart(2,"0")} · ${escapeHtml(status)} · ${escapeHtml(urgency.label)}</span></span>
+    </button>`;
+  }).join("");
+}
+
+function selectCalendarDate(dateKey) {
+  selectedCalendarDate = dateKey;
+  const [y,m] = dateKey.split("-").map(Number);
+  calendarViewDate = new Date(y,m-1,1);
+  renderCalendar();
+}
+
+function changeCalendarMonth(offset) {
+  calendarViewDate = new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+offset,1);
+  renderCalendar();
+}
+
+function goCalendarToday() {
+  const [y,m] = todayKey().split("-").map(Number);
+  calendarViewDate = new Date(y,m-1,1);
+  selectedCalendarDate = todayKey();
+  renderCalendar();
+}
+
+/* KPI DRILL-DOWN */
+function applyKpiFilter(filter) {
+  constellationStatusFilter = ["all","submitted","ongoing","pending"].includes(filter) ? filter : "all";
+  constellationMunicipalityFilter = "";
+  constellationPersonnelFilter = "";
+  constellationUrgencyFilter = "";
+  switchRightView("constellation");
+}
+
+
+function applyUrgencyFilter(key) {
+  constellationUrgencyFilter = ["overdue","grace","today","critical","approaching"].includes(key) ? key : "";
+  constellationStatusFilter = "all";
+  constellationMunicipalityFilter = "";
+  constellationPersonnelFilter = "";
+  constellationUrgencyFilter = "";
+  selectedSequence = null;
+  profileReturnView = "constellation";
+  switchRightView("constellation");
+}
+
+function applyMunicipalityFilter(name) {
+  const municipality = String(name || "").trim();
+  if (!municipality) return;
+  constellationStatusFilter = "all";
+  constellationMunicipalityFilter = municipality;
+  constellationPersonnelFilter = "";
+  constellationUrgencyFilter = "";
+  selectedSequence = null;
+  profileReturnView = "constellation";
+  activeRightView = "constellation";
+
+  // Force the right panel into the visible constellation view.
+  document.getElementById("profileView").style.display = "none";
+  document.getElementById("calendarView").style.display = "none";
+  document.getElementById("rightViewTabs").style.display = "flex";
+  document.getElementById("constellationContent").style.display = "flex";
+  document.getElementById("tabConstellation").classList.add("active");
+  document.getElementById("tabCalendar").classList.remove("active");
+  document.getElementById("constTitle").textContent = "ARBO PRIORITY CONSTELLATION";
+  renderConstellation();
+}
+
+function applyPersonnelFilter(name) {
+  const person = String(name || "").trim();
+  if (!person) return;
+  constellationStatusFilter = "all";
+  constellationMunicipalityFilter = "";
+  constellationPersonnelFilter = person;
+  constellationUrgencyFilter = "";
+  selectedSequence = null;
+  profileReturnView = "constellation";
+  activeRightView = "constellation";
+  document.getElementById("profileView").style.display = "none";
+  document.getElementById("calendarView").style.display = "none";
+  document.getElementById("rightViewTabs").style.display = "flex";
+  document.getElementById("constellationContent").style.display = "flex";
+  document.getElementById("tabConstellation").classList.add("active");
+  document.getElementById("tabCalendar").classList.remove("active");
+  document.getElementById("constTitle").textContent = "ARBO PRIORITY CONSTELLATION";
+  renderConstellation();
+}
+
+function clearKpiFilter() {
+  constellationStatusFilter = "all";
+  constellationMunicipalityFilter = "";
+  constellationPersonnelFilter = "";
+  constellationUrgencyFilter = "";
+  renderConstellation();
+}
+
+/* CONSTELLATION */
+function renderConstellation() {
+  const grid = document.getElementById("constGrid");
+
+  const visibleRows = DATA.filter(row =>
+    (!constellationMunicipalityFilter || row.municipality === constellationMunicipalityFilter) &&
+    (!constellationPersonnelFilter || row.personnel1 === constellationPersonnelFilter) &&
+    (constellationStatusFilter === "all" || getStatus(row) === constellationStatusFilter) &&
+    (!constellationUrgencyFilter || getUrgency(row).key === constellationUrgencyFilter)
+  );
+
+  grid.innerHTML = visibleRows.map(row => {
+    const status = getStatus(row);
+    const urgency = getUrgency(row);
+    const selected = row.sequence === selectedSequence ? "selected" : "";
+    const title = `${row.sequence}. ${row.name} | ${statusLabel(status)} | ${urgency.label}`;
+
+    return `<button type="button"
+      class="const-tile status-${status} urg-${urgency.key} ${selected}"
+      title="${escapeHtml(title)}"
+      aria-label="${escapeHtml(title)}"
+      onclick="openArboProfile(${row.sequence})"
+    >${String(row.sequence).padStart(2,"0")}</button>`;
+  }).join("");
+
+  const isFiltered = constellationStatusFilter !== "all" || !!constellationMunicipalityFilter || !!constellationPersonnelFilter || !!constellationUrgencyFilter;
+  document.getElementById("constCount").textContent = isFiltered
+    ? `${visibleRows.length} ARBO${visibleRows.length === 1 ? "" : "s"}`
+    : DATA.length + " RECORDS";
+
+  const filterBar = document.getElementById("constellationFilterBar");
+  const filterLabel = document.getElementById("constellationFilterLabel");
+  if (filterBar) filterBar.style.display = isFiltered ? "flex" : "none";
+  if (filterLabel) filterLabel.textContent = constellationUrgencyFilter
+    ? `${constellationUrgencyFilter.toUpperCase()} · ${visibleRows.length} ARBO${visibleRows.length === 1 ? "" : "s"}`
+    : (constellationPersonnelFilter
+    ? `${constellationPersonnelFilter.toUpperCase()} · ${visibleRows.length} ACCOUNTABLE ARBO${visibleRows.length === 1 ? "" : "s"}`
+    : (constellationMunicipalityFilter
+      ? `${constellationMunicipalityFilter.toUpperCase()} · ${visibleRows.length} ARBO${visibleRows.length === 1 ? "" : "s"}`
+      : `${statusLabel(constellationStatusFilter).toUpperCase()} · ${visibleRows.length} ARBO${visibleRows.length === 1 ? "" : "s"}`));
+
+  const unscheduled = getCounts().unscheduled;
+  document.getElementById("constFootNote").textContent = isFiltered
+    ? `FILTERED · ${visibleRows.length} OF ${TARGET}`
+    : (unscheduled ? `${unscheduled} UNSCHEDULED` : "73 ARBOs");
+}
+
+/* PROFILE */
+function openArboProfile(sequence) {
+  const row = DATA.find(item => item.sequence === Number(sequence));
+  if (!row) return;
+
+  // Remember the originating panel only when opening a new profile.
+  if (selectedSequence === null) profileReturnView = activeRightView;
+  selectedSequence = row.sequence;
+
+  document.getElementById("rightViewTabs").style.display = "none";
+  document.getElementById("constellationContent").style.display = "none";
+  document.getElementById("calendarView").style.display = "none";
+  document.getElementById("profileView").style.display = "flex";
+  document.getElementById("constTitle").textContent = "ARBO PROFILE";
+  document.getElementById("constCount").textContent =
+    "RECORD " + String(row.sequence).padStart(2,"0");
+
+  renderProfile(row);
+}
+
+function renderProfile(row) {
+  const status = getStatus(row);
+  const urgency = getUrgency(row);
+
+  document.getElementById("profileName").textContent = row.name || "Unnamed ARBO";
+  document.getElementById("profileLocation").textContent =
+    [row.municipality, row.barangay].filter(Boolean).join(" · ") || "LOCATION NOT INDICATED";
+
+  const badge = document.getElementById("profileStatus");
+  badge.textContent = statusLabel(status);
+  badge.className = "status-badge "+status;
+
+  document.getElementById("profileIndex").textContent =
+    "ARBO "+String(row.sequence).padStart(2,"0")+" / "+TARGET;
+  const alert = document.getElementById("profileAlert");
+  alert.className = "profile-alert "+urgency.key;
+
+  if (urgency.key === "completed") {
+    alert.textContent = "COMPLETED • Submission recorded on "+formatDate(row.submitted);
+  } else if (urgency.key === "unscheduled") {
+    alert.textContent = isAwaitingReschedule(row)
+      ? "FOR RE-SCHEDULING • The remarks indicate that a new schedule is required."
+      : "UNSCHEDULED • No scheduled date recorded. " + (row.remarks ? "See remarks for follow-up." : "Follow-up may be needed.");
+  } else if (urgency.key === "overdue") {
+    alert.textContent = "OVERDUE • "+Math.abs(urgency.days)+" calendar day(s) after conduct. The 3-day submission period has elapsed.";
+  } else if (urgency.key === "grace") {
+    alert.textContent = "SUBMISSION WINDOW • "+Math.abs(urgency.days)+" day(s) after conduct. Still within the 3-day grace period.";
+  } else if (urgency.key === "today") {
+    alert.textContent = "DUE TODAY • Scheduled activity requires attention today.";
+  } else if (urgency.key === "critical") {
+    alert.textContent = "UPCOMING • Scheduled within "+urgency.days+" calendar day(s).";
+  } else if (urgency.key === "approaching") {
+    alert.textContent = "APPROACHING • Scheduled within "+urgency.days+" calendar day(s).";
+  } else {
+    alert.textContent = "SCHEDULED LATER • "+urgency.label+".";
+  }
+
+  document.getElementById("profileMunicipality").textContent = row.municipality || "Not indicated";
+  document.getElementById("profileBarangay").textContent = row.barangay || "Not indicated";
+  document.getElementById("profileArc").textContent = row.arc || "Not indicated";
+  document.getElementById("profileSchedule").textContent =
+    isAwaitingReschedule(row) ? "Awaiting re-scheduling" : formatDate(row.schedule);
+  const fullRemarks = row.remarks || "No remarks recorded";
+  document.getElementById("profileRemarks").textContent = fullRemarks;
+  const remarksExpand = document.getElementById("remarksExpand");
+  remarksExpand.hidden = !row.remarks || row.remarks.length <= 150;
+  document.getElementById("profilePersonnel1").textContent = row.personnel1 || "Not indicated";
+  document.getElementById("profilePersonnel2").textContent = row.personnel2 || "Not indicated";
+  document.getElementById("profileStarted").textContent = formatDate(row.started);
+  document.getElementById("profileSubmitted").textContent = formatDate(row.submitted);
+}
+
+function openRemarksModal() {
+  const row = DATA.find(item => item.sequence === selectedSequence);
+  if (!row || !row.remarks) return;
+  document.getElementById("remarksModalBody").textContent = row.remarks;
+  const modal = document.getElementById("remarksModal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("remarksModalClose")?.focus();
+}
+
+function closeRemarksModal() {
+  const modal = document.getElementById("remarksModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  document.getElementById("remarksExpand")?.focus();
+}
+
+function navigateProfile(direction) {
+  if (selectedSequence === null) return;
+  let next = selectedSequence + direction;
+  if (next > TARGET) next = 1;
+  if (next < 1) next = TARGET;
+  openArboProfile(next);
+}
+
+function backToConstellation() {
+  // Return to the exact panel from which the ARBO profile was opened.
+  selectedSequence = null;
+  const returnView = profileReturnView === "calendar" ? "calendar" : "constellation";
+
+  document.getElementById("profileView").style.display = "none";
+  document.getElementById("rightViewTabs").style.display = "flex";
+
+  activeRightView = returnView;
+  const isCalendar = returnView === "calendar";
+  document.getElementById("constellationContent").style.display = isCalendar ? "none" : "flex";
+  document.getElementById("calendarView").style.display = isCalendar ? "flex" : "none";
+  document.getElementById("tabConstellation").classList.toggle("active", !isCalendar);
+  document.getElementById("tabCalendar").classList.toggle("active", isCalendar);
+  document.getElementById("constTitle").textContent =
+    isCalendar ? "PILE SCHEDULE CALENDAR" : "ARBO PRIORITY CONSTELLATION";
+  document.getElementById("constCount").textContent =
+    isCalendar ? "MONTHLY VIEW" : DATA.length + " RECORDS";
+
+  renderConstellation();
+  if (isCalendar) renderCalendar();
+}
+
+/* SCENE ROTATION */
+function showScene(index) {
+  currentScene = (index+SCENE_NAMES.length)%SCENE_NAMES.length;
+
+  document.querySelectorAll(".scene").forEach((scene,i) =>
+    scene.classList.toggle("active",i===currentScene)
+  );
+
+  document.querySelectorAll(".scene-dot").forEach((dot,i) =>
+    dot.classList.toggle("active",i===currentScene)
+  );
+
+  document.getElementById("sceneEyebrow").textContent = SCENE_NAMES[currentScene];
+  document.getElementById("sceneCounter").textContent =
+    String(currentScene+1).padStart(2,"0")+" / "+String(SCENE_NAMES.length).padStart(2,"0");
+}
+
+function goToScene(index) {
+  showScene(index);
+  startSceneRotation();
+}
+
+function startSceneRotation() {
+  // A single repeating timer avoids nested timeout chains on mobile browsers.
+  if (sceneTimer) {
+    clearInterval(sceneTimer);
+    clearTimeout(sceneTimer);
+  }
+
+  let lastAdvance = Date.now();
+  sceneTimer = setInterval(() => {
+    const mobile = window.innerWidth <= 650;
+    const interval = mobile ? 20000 : SCENE_INTERVAL;
+
+    // Scene rotation continues whether the constellation or an ARBO profile is open.
+    // The user's Pause control remains the only condition that stops rotation.
+    if (isPaused) {
+      lastAdvance = Date.now();
+      return;
+    }
+
+    if (Date.now() - lastAdvance >= interval) {
+      showScene((currentScene + 1) % SCENE_NAMES.length);
+      lastAdvance = Date.now();
+    }
+  }, 500);
+}
+
+function togglePause() {
+  isPaused = !isPaused;
+  document.getElementById("pauseBtn").textContent = isPaused ? "▶ Play" : "Ⅱ Pause";
+  if (!isPaused) startSceneRotation();
+}
+
+/* CLOCK */
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    new Intl.DateTimeFormat("en-PH", {
+      timeZone:TIME_ZONE,hour:"2-digit",minute:"2-digit",
+      second:"2-digit",hour12:true
+    }).format(now);
+
+  document.getElementById("clockDate").textContent =
+    new Intl.DateTimeFormat("en-PH", {
+      timeZone:TIME_ZONE,weekday:"long",year:"numeric",
+      month:"long",day:"numeric"
+    }).format(now);
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA offline shell registration failed:', err));
   });
 }
 </script>
 </body>
-</html>
-
 </html>
