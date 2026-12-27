@@ -1960,6 +1960,42 @@ to dominate the constellation. Urgency classes retain their colors. */
   .calendar-event-meta { font-size: 8px; gap: 4px 6px; }
 }
 
+
+/* =========================================================
+   V5 REFINEMENT — desktop calendar balance
+   Keep the mobile layout untouched; give the selected-date
+   activity pane a little more room on wider screens.
+   ========================================================= */
+@media (min-width: 901px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1.06fr) minmax(190px, .94fr);
+    gap: 13px;
+  }
+  .calendar-side {
+    padding: 13px;
+  }
+  .calendar-events {
+    gap: 9px;
+    padding-right: 6px;
+  }
+  .calendar-event {
+    padding: 10px 11px;
+    gap: 9px;
+  }
+  .calendar-event-details {
+    gap: 7px;
+  }
+  .calendar-event-name {
+    font-size: 10px;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+  .calendar-event-meta {
+    gap: 5px 8px;
+    font-size: 8px;
+  }
+}
+
 </style>
 
 <meta name="theme-color" content="#07111f">
@@ -3133,7 +3169,7 @@ function renderCalendarEvents() {
         <span class="calendar-event-meta">
           <span class="calendar-event-id">ARBO ${String(row.sequence).padStart(2,"0")}</span>
           <span class="calendar-event-status">${escapeHtml(status)}</span>
-          <span class="calendar-event-urgency">${escapeHtml(urgency.label)}</span>
+          ${urgency.key !== "completed" ? `<span class="calendar-event-urgency">${escapeHtml(urgency.label)}</span>` : ""}
         </span>
       </span>
     </button>`;
