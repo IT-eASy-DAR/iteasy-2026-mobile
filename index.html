@@ -1838,6 +1838,55 @@ to dominate the constellation. Urgency classes retain their colors. */
   .const-grid { gap: 5px; }
 }
 
+
+
+/* Selected-date activity panel: readable hierarchy and dark native scrollbar. */
+.calendar-events {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(104,151,181,.58) rgba(5,18,31,.28);
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+.calendar-events::-webkit-scrollbar { width: 6px; }
+.calendar-events::-webkit-scrollbar-track {
+  background: rgba(5,18,31,.32);
+  border-radius: 8px;
+}
+.calendar-events::-webkit-scrollbar-thumb {
+  background: rgba(104,151,181,.58);
+  border: 1px solid rgba(7,20,34,.75);
+  border-radius: 8px;
+}
+.calendar-events::-webkit-scrollbar-thumb:hover {
+  background: rgba(70,217,237,.62);
+}
+.calendar-event {
+  grid-template-columns: 4px minmax(0,1fr);
+  align-items: stretch;
+  gap: 9px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+.calendar-event > span:last-child {
+  display: block;
+  min-width: 0;
+}
+.calendar-event-name {
+  display: block;
+  min-width: 0;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.calendar-event-meta {
+  display: block;
+  margin-top: 6px;
+  font-size: 8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 </style>
 
 <meta name="theme-color" content="#07111f">
