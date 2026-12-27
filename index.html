@@ -115,9 +115,20 @@ button { font:inherit; }
 #scene0 .metric-box strong { font-size:21px; margin-bottom:2px; }
 #scene0 .section-heading { margin:10px 0 6px; }
 #scene0 #missionMessage { margin-top:8px !important; font-size:10px; }
-.scene { display:none; height:100%; animation:sceneIn .45s ease; }
-.scene.active { display:block; }
-@keyframes sceneIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+/* One consistent, restrained entrance for every dashboard scene. */
+.scene { display:none; height:100%; }
+.scene.active {
+  display:block;
+  animation:sceneEnter 420ms cubic-bezier(.22,.61,.36,1) both;
+  will-change:opacity,transform;
+}
+@keyframes sceneEnter {
+  from { opacity:0; transform:translate3d(0,8px,0); }
+  to   { opacity:1; transform:translate3d(0,0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.active { animation:none; will-change:auto; }
+}
 .scene-title { font-size:clamp(21px,2.2vw,31px); font-weight:800; line-height:1.12; margin:0 0 8px; }
 .scene-description { color:var(--muted); font-size:11px; line-height:1.5; margin-bottom:17px; }
 .big-number { font-size:clamp(43px,5.4vw,70px); line-height:1; font-weight:850; letter-spacing:-2px; margin:13px 0 7px; }
@@ -2271,7 +2282,7 @@ to dominate the constellation. Urgency classes retain their colors. */
 <script>
 const TARGET = 73;
 const REFRESH_INTERVAL = 30000;
-const SCENE_INTERVAL = 12000;
+const SCENE_INTERVAL = 15000;
 const OFFLINE_CACHE_KEY = "iteasy2026_dashboard_cache_v1";
 const OFFLINE_CACHE_VERSION = 1;
 const TIME_ZONE = "Asia/Manila";
@@ -3420,21 +3431,18 @@ function startSceneRotation() {
 
   let lastAdvance = Date.now();
   sceneTimer = setInterval(() => {
-    const mobile = window.innerWidth <= 650;
-    const interval = mobile ? 20000 : SCENE_INTERVAL;
-
-    // Scene rotation continues whether the constellation or an ARBO profile is open.
+    // One interval on every screen size keeps scene pacing predictable.
     // The user's Pause control remains the only condition that stops rotation.
     if (isPaused) {
       lastAdvance = Date.now();
       return;
     }
 
-    if (Date.now() - lastAdvance >= interval) {
+    if (Date.now() - lastAdvance >= SCENE_INTERVAL) {
       showScene((currentScene + 1) % SCENE_NAMES.length);
       lastAdvance = Date.now();
     }
-  }, 500);
+  }, 250);
 }
 
 function togglePause() {
