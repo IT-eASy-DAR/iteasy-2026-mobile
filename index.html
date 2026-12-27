@@ -1767,6 +1767,77 @@ html,body {
   }
 }
 
+
+
+/* =========================================================
+   EXECUTIVE FINISH — balance, contrast and legibility
+   CSS-only overrides; all data and interaction logic preserved.
+   ========================================================= */
+@media (min-width: 901px) {
+  /* Balance the fifth personnel card across the final row instead
+     of leaving an empty half-row beside it. */
+  #scene1 .person-list > .person-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    row-gap: 3px;
+    align-items: center;
+  }
+  #scene1 .person-list > .person-card:last-child .person-name,
+  #scene1 .person-list > .person-card:last-child .person-stats:first-of-type {
+    grid-column: 1;
+  }
+  #scene1 .person-list > .person-card:last-child .mini-track {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+    align-self: center;
+  }
+  #scene1 .person-list > .person-card:last-child .person-stats:last-child {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0 !important;
+    align-self: start;
+  }
+}
+
+/* Keep pending ARBOs identifiable without allowing yellow borders
+to dominate the constellation. Urgency classes retain their colors. */
+.const-tile.status-pending:not(.urg-overdue):not(.urg-grace):not(.urg-today):not(.urg-critical):not(.urg-approaching):not(.urg-unscheduled) {
+  color: #E8C978;
+  border-color: rgba(217,184,111,.23);
+  background: rgba(217,184,111,.075);
+}
+.const-tile.status-pending:not(.urg-overdue):not(.urg-grace):not(.urg-today):not(.urg-critical):not(.urg-approaching):not(.urg-unscheduled):hover {
+  border-color: rgba(217,184,111,.42);
+  background: rgba(217,184,111,.11);
+}
+
+/* Improve small but useful labels without changing the overall hierarchy. */
+.priority-label { font-size: 7px; letter-spacing: .45px; }
+.legend-item { font-size: 8px; }
+.const-foot { font-size: 8px; }
+.person-stats { font-size: 9.5px; }
+.calendar-weekday { font-size: 8.5px; }
+.calendar-event-meta { font-size: 7.5px; }
+
+/* Slightly more breathing room around priority indicators. */
+.priority-summary { margin-top: 13px; margin-bottom: 10px; gap: 6px; }
+.legend { margin-top: 5px; margin-bottom: 11px; gap: 8px 12px; }
+.const-grid { gap: 6px; }
+
+@media (max-width: 900px) {
+  #scene1 .person-list > .person-card:last-child {
+    display: block;
+    grid-column: auto;
+  }
+  #scene1 .person-list > .person-card:last-child .mini-track { margin-top: 8px; }
+  #scene1 .person-list > .person-card:last-child .person-stats:last-child { margin-top: 6px !important; }
+  .const-grid { gap: 5px; }
+}
+
 </style>
 
 <meta name="theme-color" content="#07111f">
